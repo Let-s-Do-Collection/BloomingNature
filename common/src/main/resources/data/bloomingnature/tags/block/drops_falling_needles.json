@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "bloomingnature:larch_leaves",
+    "bloomingnature:fir_leaves",
+    "bloomingnature:cypress_leaves",
+    "bloomingnature:swamp_cypress_leaves",
+    "minecraft:spruce_leaves"
+  ]
+}

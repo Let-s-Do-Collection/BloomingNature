@@ -17,7 +17,7 @@ import net.minecraft.world.item.trading.MerchantOffers;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.satisfy.bloomingnature.core.registry.FloraRegistry;
-import net.satisfy.bloomingnature.core.config.BloomingNatureConfig;
+import net.satisfy.bloomingnature.platform.PlatformHelper;
 import net.satisfy.bloomingnature.core.registry.ObjectRegistry;
 import net.satisfy.bloomingnature.core.util.BloomingNatureGeneralUtil;
 
@@ -38,7 +38,7 @@ public class WanderingGardenerEntity extends WanderingTrader {
 
     @Override
     public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType spawnType, @Nullable SpawnGroupData spawnGroupData) {
-        this.needsCamel = spawnType == MobSpawnType.EVENT && BloomingNatureConfig.gardenerBringsCamel;
+        this.needsCamel = spawnType == MobSpawnType.EVENT && PlatformHelper.gardenerBringsCamel();
         return super.finalizeSpawn(level, difficulty, spawnType, spawnGroupData);
     }
 

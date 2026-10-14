@@ -1,6 +1,7 @@
 package net.satisfy.bloomingnature.core.world.feature;
 
 import net.minecraft.core.BlockPos;
+import net.satisfy.bloomingnature.core.world.WorldgenBlocks;
 import net.minecraft.core.Direction;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
@@ -54,7 +55,7 @@ public class WildVinesFeature extends Feature<NoneFeatureConfiguration> {
         }
         for (int i = 0; i < length; i++) {
             WildVinesBlock.Part part = i == length - 1 ? WildVinesBlock.Part.BOTTOM : i == 0 ? WildVinesBlock.Part.TOP : WildVinesBlock.Part.MID;
-            level.setBlock(top.below(i), vine.setValue(WildVinesBlock.PART, part), Block.UPDATE_CLIENTS);
+            WorldgenBlocks.set(level, top.below(i), vine.setValue(WildVinesBlock.PART, part));
         }
         return length > 0;
     }

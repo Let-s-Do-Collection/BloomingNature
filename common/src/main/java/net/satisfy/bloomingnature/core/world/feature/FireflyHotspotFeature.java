@@ -1,6 +1,7 @@
 package net.satisfy.bloomingnature.core.world.feature;
 
 import com.mojang.serialization.Codec;
+import net.satisfy.bloomingnature.core.world.WorldgenBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.tags.BlockTags;
@@ -45,7 +46,7 @@ public class FireflyHotspotFeature extends Feature<NoneFeatureConfiguration> {
                 continue;
             }
             if (below.getFluidState().isSource() && random.nextInt(3) == 0) {
-                level.setBlock(surface, (random.nextBoolean() ? FloraRegistry.FLOWERING_LILY_PAD.get() : Blocks.LILY_PAD).defaultBlockState(), 2);
+                WorldgenBlocks.set(level, surface, (random.nextBoolean() ? FloraRegistry.FLOWERING_LILY_PAD.get() : Blocks.LILY_PAD).defaultBlockState());
                 placed = true;
             } else if (below.getFluidState().isEmpty() && nextToWater(level, surface.below())) {
                 BlockState plant = (random.nextBoolean() ? ObjectRegistry.CATTAIL : ObjectRegistry.REED).get().defaultBlockState();
@@ -99,7 +100,7 @@ public class FireflyHotspotFeature extends Feature<NoneFeatureConfiguration> {
                     }
                     for (int j = 0; j < length; j++) {
                         WildVinesBlock.Part part = j == length - 1 ? WildVinesBlock.Part.BOTTOM : j == 0 ? WildVinesBlock.Part.TOP : WildVinesBlock.Part.MID;
-                        level.setBlock(pos.below(j), vine.setValue(WildVinesBlock.PART, part), 2);
+                        WorldgenBlocks.set(level, pos.below(j), vine.setValue(WildVinesBlock.PART, part));
                     }
                     placed |= length > 0;
                     break;

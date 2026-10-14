@@ -8,6 +8,7 @@ import net.minecraft.core.HolderSet;
 import net.minecraft.world.level.biome.Biome;
 import net.neoforged.neoforge.common.world.BiomeModifier;
 import net.neoforged.neoforge.common.world.ModifiableBiomeInfo;
+import net.satisfy.bloomingnature.platform.PlatformHelper;
 import net.satisfy.bloomingnature.neoforge.core.registry.BloomingNatureBiomeModifiers;
 import org.jetbrains.annotations.NotNull;
 
@@ -42,8 +43,10 @@ public record BloomingNatureBiomeEffectsModifier(
 
         var effects = builder.getSpecialEffects();
 
-        grassColor.ifPresent(effects::grassColorOverride);
-        foliageColor.ifPresent(effects::foliageColorOverride);
+        if (PlatformHelper.enableBiomeColors()) {
+            grassColor.ifPresent(effects::grassColorOverride);
+            foliageColor.ifPresent(effects::foliageColorOverride);
+        }
         waterColor.ifPresent(effects::waterColor);
         waterFogColor.ifPresent(effects::waterFogColor);
     }

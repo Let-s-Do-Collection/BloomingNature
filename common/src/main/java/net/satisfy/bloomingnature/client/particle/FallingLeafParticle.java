@@ -40,17 +40,17 @@ public class FallingLeafParticle extends TextureSheetParticle {
     private boolean floating;
     private int restTime;
 
-    public FallingLeafParticle(ClientLevel level, double x, double y, double z, int color, float exposure) {
+    public FallingLeafParticle(ClientLevel level, double x, double y, double z, int color, float exposure, boolean needle) {
         super(level, x, y, z);
         this.gravity = 0.0F;
         this.friction = 1.0F;
         this.hasPhysics = true;
         this.lifetime = 600;
         this.exposure = exposure;
-        this.tumbling = random.nextFloat() < 0.22F;
+        this.tumbling = needle ? random.nextFloat() < 0.6F : random.nextFloat() < 0.22F;
         this.swingSpeed = 0.11F + random.nextFloat() * 0.07F;
-        this.swingAmount = 0.035F + random.nextFloat() * 0.03F;
-        this.sinkSpeed = 0.022F + random.nextFloat() * 0.014F;
+        this.swingAmount = needle ? 0.012F + random.nextFloat() * 0.01F : 0.035F + random.nextFloat() * 0.03F;
+        this.sinkSpeed = needle ? 0.04F + random.nextFloat() * 0.02F : 0.022F + random.nextFloat() * 0.014F;
         this.windResponse = 0.035F + random.nextFloat() * 0.03F;
         this.swingPhase = random.nextFloat() * Mth.TWO_PI;
         this.yaw = random.nextFloat() * Mth.TWO_PI;
@@ -58,7 +58,7 @@ public class FallingLeafParticle extends TextureSheetParticle {
         this.spinSpeed = (0.12F + random.nextFloat() * 0.18F) * (random.nextBoolean() ? 1.0F : -1.0F);
         this.oYaw = yaw;
         this.oSpin = spin;
-        this.quadSize = 0.11F + random.nextFloat() * 0.05F;
+        this.quadSize = needle ? 0.07F + random.nextFloat() * 0.03F : 0.11F + random.nextFloat() * 0.05F;
         this.restTime = 80 + random.nextInt(120);
         this.alpha = 0.0F;
         this.xd = 0.0D;
@@ -234,20 +234,34 @@ public class FallingLeafParticle extends TextureSheetParticle {
     }
 
     public static class Provider implements ParticleProvider<SimpleParticleType> {
-        private static SpriteSet sprites;
+        private static SpriteSet leafSprites;
+        private static SpriteSet needleSprites;
+        private final SpriteSet sprites;
+        private final boolean needle;
 
-        public Provider(SpriteSet sprites) {
-            Provider.sprites = sprites;
+        private Provider(SpriteSet sprites, boolean needle) {
+            this.sprites = sprites;
+            this.needle = needle;
         }
 
-        public static @Nullable SpriteSet sprites() {
-            return sprites;
+        public static Provider leaves(SpriteSet sprites) {
+            leafSprites = sprites;
+            return new Provider(sprites, false);
+        }
+
+        public static Provider needles(SpriteSet sprites) {
+            needleSprites = sprites;
+            return new Provider(sprites, true);
+        }
+
+        public static @Nullable SpriteSet sprites(boolean needle) {
+            return needle ? needleSprites : leafSprites;
         }
 
         @Override
         public @Nullable Particle createParticle(SimpleParticleType type, ClientLevel level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
-            FallingLeafParticle particle = new FallingLeafParticle(level, x, y, z, level.getBiome(BlockPos.containing(x, y, z)).value().getFoliageColor(), 1.0F);
-            particle.pickSprite(Provider.sprites);
+            FallingLeafParticle particle = new FallingLeafParticle(level, x, y, z, level.getBiome(BlockPos.containing(x, y, z)).value().getFoliageColor(), 1.0F, needle);
+            particle.pickSprite(sprites);
             return particle;
         }
     }

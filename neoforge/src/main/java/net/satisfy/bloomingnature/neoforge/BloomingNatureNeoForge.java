@@ -9,7 +9,6 @@ import net.neoforged.fml.event.config.ModConfigEvent;
 import net.satisfy.bloomingnature.neoforge.config.BloomingNatureNeoForgeConfig;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.satisfy.bloomingnature.BloomingNature;
-import net.satisfy.bloomingnature.core.registry.CompostableRegistry;
 import net.satisfy.bloomingnature.neoforge.core.registry.BloomingNatureBiomeModifiers;
 import net.satisfy.bloomingnature.platform.neoforge.PlatformHelperImpl;
 
@@ -18,13 +17,12 @@ import net.satisfy.bloomingnature.platform.neoforge.PlatformHelperImpl;
 public class BloomingNatureNeoForge {
     public BloomingNatureNeoForge(final IEventBus modEventBus, ModContainer modContainer) {
         modContainer.registerConfig(ModConfig.Type.STARTUP, BloomingNatureNeoForgeConfig.STARTUP);
-        BloomingNatureNeoForgeConfig.applyStartup();
         modContainer.registerConfig(ModConfig.Type.COMMON, BloomingNatureNeoForgeConfig.COMMON);
         modEventBus.addListener((ModConfigEvent.Loading event) -> {
-            if (event.getConfig().getSpec() == BloomingNatureNeoForgeConfig.COMMON) BloomingNatureNeoForgeConfig.applyCommon();
+            if (event.getConfig().getSpec() == BloomingNatureNeoForgeConfig.COMMON) BloomingNatureNeoForgeConfig.sync();
         });
         modEventBus.addListener((ModConfigEvent.Reloading event) -> {
-            if (event.getConfig().getSpec() == BloomingNatureNeoForgeConfig.COMMON) BloomingNatureNeoForgeConfig.applyCommon();
+            if (event.getConfig().getSpec() == BloomingNatureNeoForgeConfig.COMMON) BloomingNatureNeoForgeConfig.sync();
         });
         EventBusesHooks.whenAvailable(BloomingNature.MOD_ID, IEventBus::start);
         PlatformHelperImpl.ENTITY_TYPES.register(modEventBus);
@@ -37,7 +35,6 @@ public class BloomingNatureNeoForge {
 
     private void commonSetup(final FMLCommonSetupEvent event) {
         event.enqueueWork(() -> {
-            CompostableRegistry.init();
             BloomingNature.commonInit();
         });
     }

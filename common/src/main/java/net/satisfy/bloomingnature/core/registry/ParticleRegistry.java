@@ -11,6 +11,7 @@ public final class ParticleRegistry {
     public static final DeferredRegister<ParticleType<?>> PARTICLE_TYPES = DeferredRegister.create(BloomingNature.MOD_ID, Registries.PARTICLE_TYPE);
 
     public static final RegistrySupplier<SimpleParticleType> FALLING_LEAF = PARTICLE_TYPES.register("falling_leaf", () -> new SimpleParticleType(false) {});
+    public static final RegistrySupplier<SimpleParticleType> FALLING_NEEDLE = PARTICLE_TYPES.register("falling_needle", () -> new SimpleParticleType(false) {});
 
     private ParticleRegistry() {
     }

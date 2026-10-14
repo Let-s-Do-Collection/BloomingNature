@@ -80,15 +80,15 @@
     ],
     [
       "bloomingnature:trees/larch_forest_trees_checked",
-      "bloomingnature:grass/dense_wild_grass_patch_placed",
-      "bloomingnature:grass/mossgrass_patch_placed",
-      "bloomingnature:cold/forest_moss_carpet_placed",
       "minecraft:brown_mushroom_taiga",
       "minecraft:red_mushroom_taiga",
       "bloomingnature:flowers/larch_forest_flower_patch_placed",
       "minecraft:patch_sugar_cane",
       "minecraft:patch_pumpkin",
       "minecraft:patch_berry_common",
+      "bloomingnature:grass/dense_wild_grass_patch_placed",
+      "bloomingnature:grass/mossgrass_patch_placed",
+      "bloomingnature:cold/forest_moss_carpet_placed",
       "minecraft:freeze_top_layer"
     ],
     [

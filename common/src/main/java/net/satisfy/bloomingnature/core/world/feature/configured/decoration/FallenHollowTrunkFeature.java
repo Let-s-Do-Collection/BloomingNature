@@ -1,6 +1,7 @@
 package net.satisfy.bloomingnature.core.world.feature.configured.decoration;
 
 import com.mojang.serialization.Codec;
+import net.satisfy.bloomingnature.core.world.WorldgenBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.core.Direction;
@@ -72,33 +73,33 @@ public class FallenHollowTrunkFeature extends Feature<FallenHollowTrunkConfigura
 
                 if (wall) {
                     if (broken && random.nextFloat() < 0.4f) {
-                        level.setBlock(p, Blocks.AIR.defaultBlockState(), 2);
+                        WorldgenBlocks.set(level, p, Blocks.AIR.defaultBlockState());
                         continue;
                     }
 
                     BlockState chosen = random.nextFloat() < 0.25f ? moss : log;
-                    level.setBlock(p, chosen, 2);
+                    WorldgenBlocks.set(level, p, chosen);
 
                     if (config.vegetation() && random.nextFloat() < 0.1f) {
                         BlockPos top = p.above();
                         if (level.getBlockState(top).isAir()) {
-                            level.setBlock(top, moss, 2);
+                            WorldgenBlocks.set(level, top, moss);
                         }
                     }
                 } else {
-                    level.setBlock(p, Blocks.AIR.defaultBlockState(), 2);
+                    WorldgenBlocks.set(level, p, Blocks.AIR.defaultBlockState());
                 }
             }
         }
 
         if (config.brown() && random.nextFloat() < 0.04f) {
             BlockPos t = center.above();
-            if (level.getBlockState(t).isAir()) level.setBlock(t, mushBrown, 2);
+            if (level.getBlockState(t).isAir()) WorldgenBlocks.set(level, t, mushBrown);
         }
 
         if (config.red() && random.nextFloat() < 0.02f) {
             BlockPos t = center.above();
-            if (level.getBlockState(t).isAir()) level.setBlock(t, mushRed, 2);
+            if (level.getBlockState(t).isAir()) WorldgenBlocks.set(level, t, mushRed);
         }
     }
 }

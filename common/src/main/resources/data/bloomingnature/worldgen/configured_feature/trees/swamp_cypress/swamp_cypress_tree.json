@@ -5,8 +5,7 @@
     "force_dirt": true,
     "minimum_size": {
       "type": "minecraft:two_layers_feature_size",
-      "min_clipped_height": 5,
-      "limit": 2,
+      "limit": 1,
       "lower_size": 0,
       "upper_size": 2
     },
@@ -30,10 +29,10 @@
     },
     "root_placer": null,
     "trunk_placer": {
-      "type": "minecraft:fancy_trunk_placer",
-      "base_height": 10,
-      "height_rand_a": 2,
-      "height_rand_b": 8
+      "type": "minecraft:straight_trunk_placer",
+      "base_height": 13,
+      "height_rand_a": 4,
+      "height_rand_b": 2
     },
     "foliage_provider": {
       "type": "minecraft:simple_state_provider",
@@ -47,10 +46,23 @@
       }
     },
     "foliage_placer": {
-      "type": "minecraft:jungle_foliage_placer",
-      "radius": 1,
-      "offset": 1,
-      "height": 1
+      "type": "bloomingnature:swamp_cypress_foliage_placer",
+      "radius": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 3,
+        "max_inclusive": 4
+      },
+      "offset": 0,
+      "crown_height": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 9,
+        "max_inclusive": 13
+      },
+      "tier_spacing": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 2,
+        "max_inclusive": 3
+      }
     },
     "decorators": [
       {

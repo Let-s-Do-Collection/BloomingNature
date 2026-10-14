@@ -20,6 +20,7 @@ public class BloomingNature {
     }
 
     public static void init() {
+        CompostableRegistry.init();
         EntityTypeRegistry.init();
         ObjectRegistry.init();
         FloraRegistry.init();

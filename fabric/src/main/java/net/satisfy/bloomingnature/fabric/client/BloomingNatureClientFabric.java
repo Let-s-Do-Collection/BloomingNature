@@ -11,6 +11,7 @@ public class BloomingNatureClientFabric implements ClientModInitializer {
     public void onInitializeClient() {
         BloomingNatureClient.preInitClient();
         BloomingNatureClient.initClient();
-        ParticleFactoryRegistry.getInstance().register(ParticleRegistry.FALLING_LEAF.get(), FallingLeafParticle.Provider::new);
+        ParticleFactoryRegistry.getInstance().register(ParticleRegistry.FALLING_LEAF.get(), FallingLeafParticle.Provider::leaves);
+        ParticleFactoryRegistry.getInstance().register(ParticleRegistry.FALLING_NEEDLE.get(), FallingLeafParticle.Provider::needles);
     }
 }

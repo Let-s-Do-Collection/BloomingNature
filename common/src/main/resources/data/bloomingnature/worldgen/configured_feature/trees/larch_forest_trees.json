@@ -3,6 +3,10 @@
   "config": {
     "features": [
       {
+        "chance": 0.2,
+        "feature": "bloomingnature:trees/larch/larch_tree_young_checked"
+      },
+      {
         "chance": 0.45,
         "feature": "bloomingnature:trees/larch/larch_tree_checked"
       },

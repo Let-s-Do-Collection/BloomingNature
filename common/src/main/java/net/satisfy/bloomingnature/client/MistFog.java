@@ -6,7 +6,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.satisfy.bloomingnature.BloomingNature;
-import net.satisfy.bloomingnature.core.config.BloomingNatureConfig;
+import net.satisfy.bloomingnature.platform.PlatformHelper;
 import net.satisfy.foundation.client.fog.BiomeFog;
 
 public final class MistFog {
@@ -34,21 +34,21 @@ public final class MistFog {
     }
 
     private static BiomeFog.Fog fog(ClientLevel level, BlockPos cameraPos, float renderDistance) {
-        if (!BloomingNatureConfig.fogEnabled || !isFoggyBiome(level, cameraPos)) {
+        if (!PlatformHelper.enableFog() || !isFoggyBiome(level, cameraPos)) {
             return null;
         }
-        float morning = BloomingNatureConfig.fogMorning ? morningStrength(level.getDayTime() % DAY_LENGTH) : 0.0F;
-        float start = renderDistance * BloomingNatureConfig.fogStartPercent / 100.0F;
-        float clearEnd = Mth.lerp(morning, renderDistance, renderDistance * BloomingNatureConfig.fogMorningEndPercent / 100.0F);
+        float morning = PlatformHelper.enableMorningFog() ? morningStrength(level.getDayTime() % DAY_LENGTH) : 0.0F;
+        float start = renderDistance * PlatformHelper.startPercent() / 100.0F;
+        float clearEnd = Mth.lerp(morning, renderDistance, renderDistance * PlatformHelper.morningEndPercent() / 100.0F);
         float end = clearEnd;
-        float rain = BloomingNatureConfig.fogRain ? level.getRainLevel(1.0F) : 0.0F;
+        float rain = PlatformHelper.enableRainFog() ? level.getRainLevel(1.0F) : 0.0F;
         if (rain > 0.0F) {
-            float rainEnd = renderDistance * BloomingNatureConfig.fogRainEndPercent / 100.0F * (1.0F - THUNDER_THICKENING * level.getThunderLevel(1.0F));
+            float rainEnd = renderDistance * PlatformHelper.rainEndPercent() / 100.0F * (1.0F - THUNDER_THICKENING * level.getThunderLevel(1.0F));
             end = Mth.lerp(rain, clearEnd, Math.min(rainEnd, clearEnd));
         }
-        if (BloomingNatureConfig.fogHollows) {
+        if (PlatformHelper.enableHollowFog()) {
             float hollow = hollowDepth(level, cameraPos) * Math.max(morning, nightStrength(level.getDayTime() % DAY_LENGTH));
-            end = Math.min(end, Mth.lerp(hollow, renderDistance, renderDistance * BloomingNatureConfig.fogHollowEndPercent / 100.0F));
+            end = Math.min(end, Mth.lerp(hollow, renderDistance, renderDistance * PlatformHelper.hollowEndPercent() / 100.0F));
         }
         end = Mth.lerp(skyExposure(level, cameraPos), renderDistance, end);
         return end < renderDistance - 1.0F ? fog(start, end) : null;
@@ -107,6 +107,6 @@ public final class MistFog {
     }
 
     private static boolean isFoggyBiome(ClientLevel level, BlockPos pos) {
-        return level.getBiome(pos).unwrapKey().map(key -> BloomingNatureConfig.fogBiomes.getOrDefault(key.location().toString(), false)).orElse(false);
+        return level.getBiome(pos).unwrapKey().map(key -> PlatformHelper.hasBiomeFog(key.location().toString())).orElse(false);
     }
 }

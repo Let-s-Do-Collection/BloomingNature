@@ -4,5 +4,5 @@
   "features": [
     "bloomingnature:vegetation/ground_litter_placed"
   ],
-  "step": "vegetal_decoration"
+  "step": "top_layer_modification"
 }

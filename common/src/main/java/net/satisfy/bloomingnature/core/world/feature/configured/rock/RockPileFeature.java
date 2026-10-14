@@ -1,6 +1,7 @@
 package net.satisfy.bloomingnature.core.world.feature.configured.rock;
 
 import net.minecraft.core.BlockPos;
+import net.satisfy.bloomingnature.core.world.WorldgenBlocks;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -93,7 +94,7 @@ public class RockPileFeature extends Feature<RockPileFeatureConfig> {
                             ? Blocks.GRAVEL.defaultBlockState()
                             : rockSpecs.get(random.nextInt(rockSpecs.size())).state(random, currentPosition);
 
-                    level.setBlock(currentPosition, stateToPlace, 2);
+                    WorldgenBlocks.set(level, currentPosition, stateToPlace);
                     placed = true;
                     placedPositions.add(currentPosition.immutable());
 
@@ -109,7 +110,7 @@ public class RockPileFeature extends Feature<RockPileFeatureConfig> {
             for (int i = 0; i < carveCount; i++) {
                 int index = random.nextInt(topCornerPositions.size());
                 var carvePosition = topCornerPositions.remove(index);
-                level.setBlock(carvePosition, Blocks.AIR.defaultBlockState(), 2);
+                WorldgenBlocks.set(level, carvePosition, Blocks.AIR.defaultBlockState());
             }
         }
 
@@ -152,6 +153,6 @@ public class RockPileFeature extends Feature<RockPileFeatureConfig> {
             return;
         }
 
-        level.setBlock(position, Blocks.GRAVEL.defaultBlockState(), 2);
+        WorldgenBlocks.set(level, position, Blocks.GRAVEL.defaultBlockState());
     }
 }

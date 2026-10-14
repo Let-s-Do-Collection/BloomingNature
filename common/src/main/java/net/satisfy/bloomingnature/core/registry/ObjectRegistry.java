@@ -28,7 +28,7 @@ import net.satisfy.bloomingnature.core.block.*;
 import net.satisfy.bloomingnature.core.block.MegaSaplingBlock;
 import net.satisfy.foundation.util.RegistryUtil;
 import net.satisfy.bloomingnature.core.util.BloomingNatureWoodType;
-import net.satisfy.bloomingnature.core.config.BloomingNatureConfig;
+import net.satisfy.bloomingnature.platform.PlatformHelper;
 import net.satisfy.foundation.banner.BannerSettings;
 import net.satisfy.foundation.block.WindowBlock;
 import net.satisfy.foundation.wood.*;
@@ -237,8 +237,8 @@ public class ObjectRegistry {
             BloomingNature.identifier("textures/banner/bloomingnature_banner.png"),
             "tooltip.bloomingnature.banner",
             MobEffects.LUCK,
-            () -> BloomingNatureConfig.bannerGiveEffect ? BloomingNatureConfig.bannerRadius : 0,
-            () -> BloomingNatureConfig.bannerAmplifier);
+            () -> PlatformHelper.bannerGiveEffect() ? PlatformHelper.bannerEffectRadius() : 0,
+            () -> PlatformHelper.bannerEffectAmplifier());
     public static final RegistrySupplier<Block> BLOOMINGNATURE_BANNER = registerWithItem("bloomingnature_banner", () -> new CompletionistBannerBlock(BlockBehaviour.Properties.of().strength(1F).instrument(NoteBlockInstrument.BASS).noCollission().sound(SoundType.WOOD), BANNER_SETTINGS));
     public static final RegistrySupplier<Block> BLOOMINGNATURE_WALL_BANNER = registerWithoutItem("bloomingnature_wall_banner", () -> new CompletionistWallBannerBlock(BlockBehaviour.Properties.of().strength(1F).instrument(NoteBlockInstrument.BASS).noCollission().sound(SoundType.WOOD), BANNER_SETTINGS));
     public static final RegistrySupplier<Block> BLUFF_GRASS = registerWithItem( "bluff_grass", () -> new TallGrassBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.AZURE_BLUET)));

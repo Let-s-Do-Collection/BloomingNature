@@ -3,11 +3,15 @@
   "config": {
     "features": [
       {
+        "chance": 0.05,
+        "feature": "bloomingnature:trees/spruce/spruce_tree_young_checked"
+      },
+      {
         "chance": 0.25,
         "feature": "bloomingnature:trees/birch/birch_tree_ultra_tall_decorated_checked"
       },
       {
-        "chance": 0.40,
+        "chance": 0.4,
         "feature": "bloomingnature:trees/birch/birch_tree_tall_roots_checked"
       },
       {

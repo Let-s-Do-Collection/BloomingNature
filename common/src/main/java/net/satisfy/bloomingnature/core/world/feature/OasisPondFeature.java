@@ -1,6 +1,7 @@
 package net.satisfy.bloomingnature.core.world.feature;
 
 import com.mojang.serialization.Codec;
+import net.satisfy.bloomingnature.core.world.WorldgenBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
@@ -58,14 +59,14 @@ public class OasisPondFeature extends Feature<NoneFeatureConfiguration> {
                 for (int y = waterY + 1; y <= waterY + 3; y++) {
                     pos.set(x, y, z);
                     if (!level.getBlockState(pos).isAir()) {
-                        level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2);
+                        WorldgenBlocks.set(level, pos, Blocks.AIR.defaultBlockState());
                     }
                 }
                 for (int y = waterY; y > waterY - depth; y--) {
-                    level.setBlock(pos.set(x, y, z), Blocks.WATER.defaultBlockState(), 2);
+                    WorldgenBlocks.set(level, pos.set(x, y, z), Blocks.WATER.defaultBlockState());
                 }
                 BlockState floor = distance < 0.5F && random.nextInt(3) == 0 ? Blocks.CLAY.defaultBlockState() : Blocks.SAND.defaultBlockState();
-                level.setBlock(pos.set(x, waterY - depth, z), floor, 2);
+                WorldgenBlocks.set(level, pos.set(x, waterY - depth, z), floor);
             }
         }
 
@@ -107,7 +108,7 @@ public class OasisPondFeature extends Feature<NoneFeatureConfiguration> {
                     pos.set(origin.getX() + dx, y, origin.getZ() + dz);
                     BlockState state = level.getBlockState(pos);
                     if (state.isAir() || !state.getFluidState().isEmpty()) {
-                        level.setBlock(pos, Blocks.SAND.defaultBlockState(), 2);
+                        WorldgenBlocks.set(level, pos, Blocks.SAND.defaultBlockState());
                     }
                 }
             }
@@ -141,7 +142,7 @@ public class OasisPondFeature extends Feature<NoneFeatureConfiguration> {
                 }
                 boolean inner = distance < 1.35F;
                 if (inner || random.nextFloat() < 0.6F) {
-                    level.setBlock(pos, Blocks.GRASS_BLOCK.defaultBlockState(), 2);
+                    WorldgenBlocks.set(level, pos, Blocks.GRASS_BLOCK.defaultBlockState());
                 }
                 BlockPos above = pos.above();
                 if (!level.getBlockState(above).isAir()) {
@@ -150,7 +151,7 @@ public class OasisPondFeature extends Feature<NoneFeatureConfiguration> {
                 if (inner && touchesPond(dx, dz, radiusX, radiusZ, phase, wobble) && random.nextFloat() < 0.35F) {
                     placeShorePlant(level, above, random);
                 } else if (random.nextFloat() < 0.45F) {
-                    level.setBlock(above, random.nextInt(4) == 0 ? Blocks.FERN.defaultBlockState() : Blocks.SHORT_GRASS.defaultBlockState(), 2);
+                    WorldgenBlocks.set(level, above, random.nextInt(4) == 0 ? Blocks.FERN.defaultBlockState() : Blocks.SHORT_GRASS.defaultBlockState());
                 }
             }
         }
@@ -166,7 +167,7 @@ public class OasisPondFeature extends Feature<NoneFeatureConfiguration> {
         }
         int height = 1 + random.nextInt(3);
         for (int i = 0; i < height && level.getBlockState(base.above(i)).isAir(); i++) {
-            level.setBlock(base.above(i), Blocks.SUGAR_CANE.defaultBlockState(), 2);
+            WorldgenBlocks.set(level, base.above(i), Blocks.SUGAR_CANE.defaultBlockState());
         }
     }
 
@@ -179,7 +180,7 @@ public class OasisPondFeature extends Feature<NoneFeatureConfiguration> {
                 }
                 pos.set(origin.getX() + dx, waterY + 1, origin.getZ() + dz);
                 BlockState pad = random.nextInt(3) == 0 ? FloraRegistry.FLOWERING_LILY_PAD.get().defaultBlockState() : Blocks.LILY_PAD.defaultBlockState();
-                level.setBlock(pos, pad, 2);
+                WorldgenBlocks.set(level, pos, pad);
             }
         }
     }

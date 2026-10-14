@@ -27,6 +27,7 @@ public class BloomingNatureClientNeoForge {
 
     @SubscribeEvent
     public static void registerParticles(RegisterParticleProvidersEvent event) {
-        event.registerSpriteSet(ParticleRegistry.FALLING_LEAF.get(), FallingLeafParticle.Provider::new);
+        event.registerSpriteSet(ParticleRegistry.FALLING_LEAF.get(), FallingLeafParticle.Provider::leaves);
+        event.registerSpriteSet(ParticleRegistry.FALLING_NEEDLE.get(), FallingLeafParticle.Provider::needles);
     }
 }

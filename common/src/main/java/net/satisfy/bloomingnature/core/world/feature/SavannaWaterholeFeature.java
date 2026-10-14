@@ -1,6 +1,7 @@
 package net.satisfy.bloomingnature.core.world.feature;
 
 import com.mojang.serialization.Codec;
+import net.satisfy.bloomingnature.core.world.WorldgenBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
@@ -52,14 +53,14 @@ public class SavannaWaterholeFeature extends Feature<NoneFeatureConfiguration> {
                 for (int y = waterY + 1; y <= waterY + 3; y++) {
                     pos.set(x, y, z);
                     if (!level.getBlockState(pos).isAir()) {
-                        level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2);
+                        WorldgenBlocks.set(level, pos, Blocks.AIR.defaultBlockState());
                     }
                 }
                 for (int y = waterY; y > waterY - depth; y--) {
-                    level.setBlock(pos.set(x, y, z), Blocks.WATER.defaultBlockState(), 2);
+                    WorldgenBlocks.set(level, pos.set(x, y, z), Blocks.WATER.defaultBlockState());
                 }
                 BlockState floor = distance < 0.55F ? (random.nextInt(3) == 0 ? Blocks.MUD : Blocks.CLAY).defaultBlockState() : Blocks.MUD.defaultBlockState();
-                level.setBlock(pos.set(x, waterY - depth, z), floor, 2);
+                WorldgenBlocks.set(level, pos.set(x, waterY - depth, z), floor);
             }
         }
 
@@ -108,7 +109,7 @@ public class SavannaWaterholeFeature extends Feature<NoneFeatureConfiguration> {
                     pos.set(origin.getX() + dx, y, origin.getZ() + dz);
                     BlockState state = level.getBlockState(pos);
                     if (state.isAir() || !state.getFluidState().isEmpty()) {
-                        level.setBlock(pos, Blocks.MUD.defaultBlockState(), 2);
+                        WorldgenBlocks.set(level, pos, Blocks.MUD.defaultBlockState());
                     }
                 }
             }
@@ -134,7 +135,7 @@ public class SavannaWaterholeFeature extends Feature<NoneFeatureConfiguration> {
 
                 BlockState shore = shoreBlock(distance, random);
                 if (shore != null) {
-                    level.setBlock(pos, shore, 2);
+                    WorldgenBlocks.set(level, pos, shore);
                 }
 
                 BlockPos above = pos.above();
@@ -144,7 +145,7 @@ public class SavannaWaterholeFeature extends Feature<NoneFeatureConfiguration> {
                 if (distance < 1.3F && touchesPond(dx, dz, radiusX, radiusZ, phase, wobble) && random.nextFloat() < 0.25F) {
                     placeReed(level, above, random);
                 } else if (distance > 1.3F && random.nextFloat() < 0.3F && level.getBlockState(pos).is(Blocks.GRASS_BLOCK)) {
-                    level.setBlock(above, Blocks.SHORT_GRASS.defaultBlockState(), 2);
+                    WorldgenBlocks.set(level, above, Blocks.SHORT_GRASS.defaultBlockState());
                 }
             }
         }

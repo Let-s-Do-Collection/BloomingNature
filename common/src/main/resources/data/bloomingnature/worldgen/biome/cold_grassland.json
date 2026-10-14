@@ -80,13 +80,13 @@
     ],
     [
       "bloomingnature:trees/cold_grassland_trees_checked",
-      "bloomingnature:grass/dense_wild_grass_patch_placed",
       "bloomingnature:flowers/cold_grassland_flower_patch_placed",
       "minecraft:brown_mushroom_taiga",
       "minecraft:red_mushroom_taiga",
       "minecraft:patch_sugar_cane",
       "minecraft:patch_pumpkin",
-      "minecraft:patch_berry_common"
+      "minecraft:patch_berry_common",
+      "bloomingnature:grass/dense_wild_grass_patch_placed"
     ],
     [
       "bloomingnature:cold/cobblestone_pile_placed",

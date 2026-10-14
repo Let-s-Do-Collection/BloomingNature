@@ -19,7 +19,7 @@ import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.satisfy.bloomingnature.BloomingNature;
-import net.satisfy.bloomingnature.core.config.BloomingNatureConfig;
+import net.satisfy.bloomingnature.platform.PlatformHelper;
 import net.satisfy.bloomingnature.core.entity.WanderingGardenerEntity;
 import net.satisfy.bloomingnature.core.registry.EntityTypeRegistry;
 
@@ -39,7 +39,7 @@ public final class GardenerSpawner {
     }
 
     private static void tick(ServerLevel level) {
-        if (level.dimension() != Level.OVERWORLD || level.getGameTime() % CHECK_INTERVAL != 0 || !BloomingNatureConfig.gardenerEnabled || !level.getGameRules().getBoolean(GameRules.RULE_DO_TRADER_SPAWNING)) {
+        if (level.dimension() != Level.OVERWORLD || level.getGameTime() % CHECK_INTERVAL != 0 || !PlatformHelper.enableGardener() || !level.getGameRules().getBoolean(GameRules.RULE_DO_TRADER_SPAWNING)) {
             return;
         }
         GardenerVisitData data = level.getDataStorage().computeIfAbsent(GardenerVisitData.factory(), GardenerVisitData.ID);
@@ -52,13 +52,13 @@ public final class GardenerSpawner {
             return;
         }
         if (visit(level)) {
-            data.setNextVisit(now + BloomingNatureConfig.gardenerVisitDuration + delay(level.random));
+            data.setNextVisit(now + PlatformHelper.gardenerVisitDuration() + delay(level.random));
         }
     }
 
     private static int delay(RandomSource random) {
-        int min = BloomingNatureConfig.gardenerMinDelay;
-        return min + random.nextInt(Math.max(1, BloomingNatureConfig.gardenerMaxDelay - min));
+        int min = PlatformHelper.gardenerMinDelay();
+        return min + random.nextInt(Math.max(1, PlatformHelper.gardenerMaxDelay() - min));
     }
 
     private static boolean visit(ServerLevel level) {
@@ -76,7 +76,7 @@ public final class GardenerSpawner {
         if (gardener == null) {
             return false;
         }
-        gardener.setDespawnDelay(BloomingNatureConfig.gardenerVisitDuration);
+        gardener.setDespawnDelay(PlatformHelper.gardenerVisitDuration());
         gardener.setWanderTarget(meeting);
         gardener.restrictTo(meeting, WANDER_RADIUS);
         return true;

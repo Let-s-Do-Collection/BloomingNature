@@ -1,3 +1,15 @@
+[1.1.13]
+
+**Fixed**
+* Resource packs that change the grass and foliage colormap had no effect in vanilla biomes like Forest and Dark Forest. Turn off the new Biome Colors option to use them
+
+**Removed**
+* Blooming Nature's own grass and foliage colormaps, the vanilla ones are used again
+
+**Added**
+* Config option to turn off Blooming Nature's grass and foliage colors in vanilla biomes, so the colors of your resource pack are used instead
+* Being inside Quicksand or a Marsh Block now limits your view, like Powder Snow
+
 [1.1.12]
 
 **Fixed**

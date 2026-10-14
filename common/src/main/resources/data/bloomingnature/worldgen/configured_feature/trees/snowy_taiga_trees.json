@@ -3,11 +3,11 @@
   "config": {
     "features": [
       {
-        "chance": 0.5,
-        "feature": "bloomingnature:trees/fir/fir_tree_mid_checked"
+        "chance": 0.15,
+        "feature": "bloomingnature:trees/fir/fir_tree_mid_green_checked"
       },
       {
-        "chance": 0.4,
+        "chance": 0.45,
         "feature": "bloomingnature:trees/fir/fir_tree_small_checked"
       }
     ],

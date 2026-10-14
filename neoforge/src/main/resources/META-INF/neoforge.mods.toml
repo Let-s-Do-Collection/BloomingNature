@@ -6,25 +6,31 @@ issueTrackerURL = "https://github.com/satisfyu/Let-s-Do-Hub"
 [[mods]]
 modId = "bloomingnature"
 version = "${version}"
-displayName = "[Let's Do] BloomingNature"
+displayName = "[Let's Do] Blooming Nature"
 authors = "satisfy"
-description = '''
-Hello wanderer! The overworld has changed: New flowers bloom, fresh woods grow, and reshaped biomes await your footsteps.
-'''
+credits = "MissLilitu"
 logoFile = "pack.png"
 displayURL = "https://www.lets-do.ch"
+description = '''
+Morning mist over the swamp, leaves dancing in the wind and fireflies at dusk. Explore blooming new biomes, plant fresh trees and flowers, and say hi to the Wandering Gardener!
+
+Website: https://www.lets-do.ch
+Wiki: https://lets-do.ch/wiki/bloomingnature/
+Source: https://github.com/Let-s-Do-Collection/BloomingNature
+Issues: https://github.com/satisfyu/Let-s-Do-Hub
+'''
 
 [[dependencies.bloomingnature]]
 modId = "neoforge"
 type = "required"
-versionRange = "[21.0,)"
+versionRange = "[21.1,)"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.bloomingnature]]
 modId = "minecraft"
 type = "required"
-versionRange = "[1.21.1,1.22)"
+versionRange = "[1.21.1]"
 ordering = "NONE"
 side = "BOTH"
 
@@ -38,6 +44,6 @@ side = "BOTH"
 [[dependencies.bloomingnature]]
 modId = "foundation"
 type = "required"
-versionRange = "[1.0.3,)"
+versionRange = "[1.0.6,)"
 ordering = "AFTER"
 side = "BOTH"

@@ -2,15 +2,18 @@
   "schemaVersion": 1,
   "id": "bloomingnature",
   "version": "${version}",
-  "name": "[Let's Do] BloomingNature",
-  "description": "Hello wanderer! The overworld has changed: New flowers bloom, fresh woods grow, and reshaped biomes await your footsteps.",
+  "name": "[Let's Do] Blooming Nature",
+  "description": "Morning mist over the swamp, leaves dancing in the wind and fireflies at dusk. Explore blooming new biomes, plant fresh trees and flowers, and say hi to the Wandering Gardener!",
   "authors": [
     "satisfy"
   ],
+  "contributors": [
+    "MissLilitu"
+  ],
   "contact": {
     "homepage": "https://www.lets-do.ch",
-    "sources": "https://github.com/satisfyu/bloomingnature",
     "wiki": "https://lets-do.ch/wiki/bloomingnature/",
+    "sources": "https://github.com/Let-s-Do-Collection/BloomingNature",
     "issues": "https://github.com/satisfyu/Let-s-Do-Hub"
   },
   "license": "Custom",
@@ -28,10 +31,11 @@
     ]
   },
   "depends": {
-    "fabric": "*",
-    "cloth-config": "*",
-    "minecraft": ">=1.21.1 <1.22",
+    "fabricloader": ">=0.16.14",
+    "fabric-api": "*",
+    "minecraft": "~1.21.1",
     "architectury": ">=13.0.8",
-    "foundation": ">=1.0.3"
+    "foundation": ">=1.0.6",
+    "cloth-config": "*"
   }
 }

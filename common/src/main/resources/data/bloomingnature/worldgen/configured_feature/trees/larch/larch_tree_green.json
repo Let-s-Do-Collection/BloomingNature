@@ -1,7 +1,23 @@
 {
   "type": "minecraft:tree",
   "config": {
-    "decorators": [],
+    "decorators": [
+      {
+        "type": "bloomingnature:cover_logs",
+        "block_provider": {
+          "type": "minecraft:simple_state_provider",
+          "state": {
+            "Name": "minecraft:oak_leaves",
+            "Properties": {
+              "distance": "7",
+              "persistent": "false",
+              "waterlogged": "false"
+            }
+          }
+        },
+        "from_height": 0.15
+      }
+    ],
     "dirt_provider": {
       "type": "minecraft:simple_state_provider",
       "state": {
@@ -9,10 +25,11 @@
       }
     },
     "trunk_placer": {
-      "type": "minecraft:straight_trunk_placer",
-      "base_height": 11,
-      "height_rand_a": 3,
-      "height_rand_b": 4
+      "type": "bloomingnature:larch_trunk_placer",
+      "base_height": 21,
+      "height_rand_a": 4,
+      "height_rand_b": 3,
+      "branch_start": 0.15
     },
     "trunk_provider": {
       "type": "minecraft:simple_state_provider",
@@ -24,14 +41,10 @@
       }
     },
     "foliage_placer": {
-      "type": "minecraft:mega_pine_foliage_placer",
-      "crown_height": {
-        "type": "minecraft:uniform",
-        "min_inclusive": 11,
-        "max_inclusive": 21
-      },
-      "offset": 1,
-      "radius": 1
+      "type": "bloomingnature:larch_foliage_placer",
+      "radius": 0,
+      "offset": 0,
+      "drip_chance": 0.06
     },
     "foliage_provider": {
       "type": "minecraft:simple_state_provider",

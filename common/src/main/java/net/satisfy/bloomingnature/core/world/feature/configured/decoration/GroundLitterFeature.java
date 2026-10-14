@@ -1,6 +1,7 @@
 package net.satisfy.bloomingnature.core.world.feature.configured.decoration;
 
 import com.mojang.serialization.Codec;
+import net.satisfy.bloomingnature.core.world.WorldgenBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
@@ -52,7 +53,7 @@ public final class GroundLitterFeature extends Feature<GroundLitterConfiguration
                 continue;
             }
 
-            level.setBlock(placePos, stateToPlace, 2);
+            WorldgenBlocks.set(level, placePos, stateToPlace);
             placedAny = true;
         }
 

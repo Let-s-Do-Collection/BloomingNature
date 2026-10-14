@@ -25,6 +25,25 @@
                     "minecraft:dirt",
                     "minecraft:coarse_dirt"
                   ]
+                },
+                {
+                  "type": "minecraft:not",
+                  "predicate": {
+                    "type": "minecraft:any_of",
+                    "predicates": [
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": [
+                          "minecraft:tall_grass",
+                          "minecraft:large_fern"
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_block_tag",
+                        "tag": "minecraft:tall_flowers"
+                      }
+                    ]
+                  }
                 }
               ]
             },
@@ -87,6 +106,25 @@
                     "minecraft:dirt",
                     "minecraft:coarse_dirt"
                   ]
+                },
+                {
+                  "type": "minecraft:not",
+                  "predicate": {
+                    "type": "minecraft:any_of",
+                    "predicates": [
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": [
+                          "minecraft:tall_grass",
+                          "minecraft:large_fern"
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_block_tag",
+                        "tag": "minecraft:tall_flowers"
+                      }
+                    ]
+                  }
                 }
               ]
             },
@@ -149,6 +187,25 @@
                     "minecraft:dirt",
                     "minecraft:coarse_dirt"
                   ]
+                },
+                {
+                  "type": "minecraft:not",
+                  "predicate": {
+                    "type": "minecraft:any_of",
+                    "predicates": [
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": [
+                          "minecraft:tall_grass",
+                          "minecraft:large_fern"
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_block_tag",
+                        "tag": "minecraft:tall_flowers"
+                      }
+                    ]
+                  }
                 }
               ]
             },
@@ -211,6 +268,25 @@
                     "minecraft:dirt",
                     "minecraft:coarse_dirt"
                   ]
+                },
+                {
+                  "type": "minecraft:not",
+                  "predicate": {
+                    "type": "minecraft:any_of",
+                    "predicates": [
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": [
+                          "minecraft:tall_grass",
+                          "minecraft:large_fern"
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_block_tag",
+                        "tag": "minecraft:tall_flowers"
+                      }
+                    ]
+                  }
                 }
               ]
             },
@@ -273,6 +349,25 @@
                     "minecraft:dirt",
                     "minecraft:coarse_dirt"
                   ]
+                },
+                {
+                  "type": "minecraft:not",
+                  "predicate": {
+                    "type": "minecraft:any_of",
+                    "predicates": [
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": [
+                          "minecraft:tall_grass",
+                          "minecraft:large_fern"
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_block_tag",
+                        "tag": "minecraft:tall_flowers"
+                      }
+                    ]
+                  }
                 }
               ]
             },
@@ -335,6 +430,25 @@
                     "minecraft:dirt",
                     "minecraft:coarse_dirt"
                   ]
+                },
+                {
+                  "type": "minecraft:not",
+                  "predicate": {
+                    "type": "minecraft:any_of",
+                    "predicates": [
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": [
+                          "minecraft:tall_grass",
+                          "minecraft:large_fern"
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_block_tag",
+                        "tag": "minecraft:tall_flowers"
+                      }
+                    ]
+                  }
                 }
               ]
             },
@@ -397,6 +511,25 @@
                     "minecraft:dirt",
                     "minecraft:coarse_dirt"
                   ]
+                },
+                {
+                  "type": "minecraft:not",
+                  "predicate": {
+                    "type": "minecraft:any_of",
+                    "predicates": [
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": [
+                          "minecraft:tall_grass",
+                          "minecraft:large_fern"
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_block_tag",
+                        "tag": "minecraft:tall_flowers"
+                      }
+                    ]
+                  }
                 }
               ]
             },
@@ -459,6 +592,25 @@
                     "minecraft:dirt",
                     "minecraft:coarse_dirt"
                   ]
+                },
+                {
+                  "type": "minecraft:not",
+                  "predicate": {
+                    "type": "minecraft:any_of",
+                    "predicates": [
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": [
+                          "minecraft:tall_grass",
+                          "minecraft:large_fern"
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_block_tag",
+                        "tag": "minecraft:tall_flowers"
+                      }
+                    ]
+                  }
                 }
               ]
             },
@@ -521,6 +673,25 @@
                     "minecraft:dirt",
                     "minecraft:coarse_dirt"
                   ]
+                },
+                {
+                  "type": "minecraft:not",
+                  "predicate": {
+                    "type": "minecraft:any_of",
+                    "predicates": [
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": [
+                          "minecraft:tall_grass",
+                          "minecraft:large_fern"
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_block_tag",
+                        "tag": "minecraft:tall_flowers"
+                      }
+                    ]
+                  }
                 }
               ]
             },
@@ -583,6 +754,25 @@
                     "minecraft:dirt",
                     "minecraft:coarse_dirt"
                   ]
+                },
+                {
+                  "type": "minecraft:not",
+                  "predicate": {
+                    "type": "minecraft:any_of",
+                    "predicates": [
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": [
+                          "minecraft:tall_grass",
+                          "minecraft:large_fern"
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_block_tag",
+                        "tag": "minecraft:tall_flowers"
+                      }
+                    ]
+                  }
                 }
               ]
             },
@@ -645,6 +835,25 @@
                     "minecraft:dirt",
                     "minecraft:coarse_dirt"
                   ]
+                },
+                {
+                  "type": "minecraft:not",
+                  "predicate": {
+                    "type": "minecraft:any_of",
+                    "predicates": [
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": [
+                          "minecraft:tall_grass",
+                          "minecraft:large_fern"
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_block_tag",
+                        "tag": "minecraft:tall_flowers"
+                      }
+                    ]
+                  }
                 }
               ]
             },
@@ -707,6 +916,25 @@
                     "minecraft:dirt",
                     "minecraft:coarse_dirt"
                   ]
+                },
+                {
+                  "type": "minecraft:not",
+                  "predicate": {
+                    "type": "minecraft:any_of",
+                    "predicates": [
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": [
+                          "minecraft:tall_grass",
+                          "minecraft:large_fern"
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_block_tag",
+                        "tag": "minecraft:tall_flowers"
+                      }
+                    ]
+                  }
                 }
               ]
             },
@@ -769,6 +997,25 @@
                     "minecraft:dirt",
                     "minecraft:coarse_dirt"
                   ]
+                },
+                {
+                  "type": "minecraft:not",
+                  "predicate": {
+                    "type": "minecraft:any_of",
+                    "predicates": [
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": [
+                          "minecraft:tall_grass",
+                          "minecraft:large_fern"
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_block_tag",
+                        "tag": "minecraft:tall_flowers"
+                      }
+                    ]
+                  }
                 }
               ]
             },
@@ -831,6 +1078,25 @@
                     "minecraft:dirt",
                     "minecraft:coarse_dirt"
                   ]
+                },
+                {
+                  "type": "minecraft:not",
+                  "predicate": {
+                    "type": "minecraft:any_of",
+                    "predicates": [
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": [
+                          "minecraft:tall_grass",
+                          "minecraft:large_fern"
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_block_tag",
+                        "tag": "minecraft:tall_flowers"
+                      }
+                    ]
+                  }
                 }
               ]
             },
@@ -893,6 +1159,25 @@
                     "minecraft:dirt",
                     "minecraft:coarse_dirt"
                   ]
+                },
+                {
+                  "type": "minecraft:not",
+                  "predicate": {
+                    "type": "minecraft:any_of",
+                    "predicates": [
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": [
+                          "minecraft:tall_grass",
+                          "minecraft:large_fern"
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_block_tag",
+                        "tag": "minecraft:tall_flowers"
+                      }
+                    ]
+                  }
                 }
               ]
             },
@@ -955,6 +1240,25 @@
                     "minecraft:dirt",
                     "minecraft:coarse_dirt"
                   ]
+                },
+                {
+                  "type": "minecraft:not",
+                  "predicate": {
+                    "type": "minecraft:any_of",
+                    "predicates": [
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": [
+                          "minecraft:tall_grass",
+                          "minecraft:large_fern"
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_block_tag",
+                        "tag": "minecraft:tall_flowers"
+                      }
+                    ]
+                  }
                 }
               ]
             },
@@ -1017,6 +1321,25 @@
                     "minecraft:dirt",
                     "minecraft:coarse_dirt"
                   ]
+                },
+                {
+                  "type": "minecraft:not",
+                  "predicate": {
+                    "type": "minecraft:any_of",
+                    "predicates": [
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": [
+                          "minecraft:tall_grass",
+                          "minecraft:large_fern"
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_block_tag",
+                        "tag": "minecraft:tall_flowers"
+                      }
+                    ]
+                  }
                 }
               ]
             },
@@ -1079,6 +1402,25 @@
                     "minecraft:dirt",
                     "minecraft:coarse_dirt"
                   ]
+                },
+                {
+                  "type": "minecraft:not",
+                  "predicate": {
+                    "type": "minecraft:any_of",
+                    "predicates": [
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": [
+                          "minecraft:tall_grass",
+                          "minecraft:large_fern"
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_block_tag",
+                        "tag": "minecraft:tall_flowers"
+                      }
+                    ]
+                  }
                 }
               ]
             },
@@ -1141,6 +1483,25 @@
                     "minecraft:dirt",
                     "minecraft:coarse_dirt"
                   ]
+                },
+                {
+                  "type": "minecraft:not",
+                  "predicate": {
+                    "type": "minecraft:any_of",
+                    "predicates": [
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": [
+                          "minecraft:tall_grass",
+                          "minecraft:large_fern"
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_block_tag",
+                        "tag": "minecraft:tall_flowers"
+                      }
+                    ]
+                  }
                 }
               ]
             },
@@ -1203,6 +1564,25 @@
                     "minecraft:dirt",
                     "minecraft:coarse_dirt"
                   ]
+                },
+                {
+                  "type": "minecraft:not",
+                  "predicate": {
+                    "type": "minecraft:any_of",
+                    "predicates": [
+                      {
+                        "type": "minecraft:matching_blocks",
+                        "blocks": [
+                          "minecraft:tall_grass",
+                          "minecraft:large_fern"
+                        ]
+                      },
+                      {
+                        "type": "minecraft:matching_block_tag",
+                        "tag": "minecraft:tall_flowers"
+                      }
+                    ]
+                  }
                 }
               ]
             },

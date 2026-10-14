@@ -15,6 +15,7 @@ import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.satisfy.bloomingnature.BloomingNature;
+import net.satisfy.bloomingnature.platform.PlatformHelper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -103,10 +104,10 @@ public final class BloomingNatureFabricWorldgen {
 
     private static void effects(String id, Predicate<BiomeSelectionContext> biomes, JsonObject json) {
         BiomeModifications.create(BloomingNature.identifier(id)).add(ModificationPhase.ADDITIONS, biomes, context -> {
-            if (json.has("grass_color")) {
+            if (PlatformHelper.enableBiomeColors() && json.has("grass_color")) {
                 context.getEffects().setGrassColor(json.get("grass_color").getAsInt());
             }
-            if (json.has("foliage_color")) {
+            if (PlatformHelper.enableBiomeColors() && json.has("foliage_color")) {
                 context.getEffects().setFoliageColor(json.get("foliage_color").getAsInt());
             }
             if (json.has("water_color")) {
