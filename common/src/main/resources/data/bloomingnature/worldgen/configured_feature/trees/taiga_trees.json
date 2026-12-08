@@ -3,15 +3,19 @@
   "config": {
     "features": [
       {
-        "chance": 0.6,
+        "chance": 0.15,
+        "feature": "bloomingnature:trees/spruce/spruce_tree_young_checked"
+      },
+      {
+        "chance": 0.5,
         "feature": "bloomingnature:trees/spruce/spruce_tree_mid_checked"
       },
       {
-        "chance": 0.3,
+        "chance": 0.4,
         "feature": "bloomingnature:trees/spruce/spruce_tree_tall_checked"
       },
       {
-        "chance": 0.05,
+        "chance": 0.4,
         "feature": "bloomingnature:trees/spruce/spruce_tree_small_checked"
       }
     ],

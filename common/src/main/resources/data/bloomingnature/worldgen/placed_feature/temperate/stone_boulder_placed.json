@@ -16,6 +16,11 @@
       "heightmap": "WORLD_SURFACE_WG"
     },
     {
+      "type": "bloomingnature:slope",
+      "min_rise": 3,
+      "max_rise": 9
+    },
+    {
       "type": "minecraft:biome"
     },
     {
@@ -50,7 +55,10 @@
             "blocks": [
               "minecraft:grass_block",
               "minecraft:dirt",
-              "coarse_dirt"
+              "minecraft:coarse_dirt",
+              "minecraft:rooted_dirt",
+              "minecraft:podzol",
+              "minecraft:packed_mud"
             ],
             "offset": [
               0,
@@ -70,7 +78,11 @@
             "type": "minecraft:matching_blocks",
             "blocks": [
               "minecraft:grass_block",
-              "minecraft:dirt"
+              "minecraft:dirt",
+              "minecraft:coarse_dirt",
+              "minecraft:rooted_dirt",
+              "minecraft:podzol",
+              "minecraft:packed_mud"
             ],
             "offset": [
               0,
@@ -86,7 +98,11 @@
                 "blocks": [
                   "minecraft:grass_block",
                   "minecraft:stone",
-                  "minecraft:dirt"
+                  "minecraft:dirt",
+                  "minecraft:coarse_dirt",
+                  "minecraft:rooted_dirt",
+                  "minecraft:podzol",
+                  "minecraft:packed_mud"
                 ],
                 "offset": [
                   1,
@@ -99,7 +115,11 @@
                 "blocks": [
                   "minecraft:grass_block",
                   "minecraft:stone",
-                  "minecraft:dirt"
+                  "minecraft:dirt",
+                  "minecraft:coarse_dirt",
+                  "minecraft:rooted_dirt",
+                  "minecraft:podzol",
+                  "minecraft:packed_mud"
                 ],
                 "offset": [
                   0,
@@ -112,7 +132,11 @@
                 "blocks": [
                   "minecraft:grass_block",
                   "minecraft:stone",
-                  "minecraft:dirt"
+                  "minecraft:dirt",
+                  "minecraft:coarse_dirt",
+                  "minecraft:rooted_dirt",
+                  "minecraft:podzol",
+                  "minecraft:packed_mud"
                 ],
                 "offset": [
                   -1,
@@ -125,7 +149,11 @@
                 "blocks": [
                   "minecraft:grass_block",
                   "minecraft:stone",
-                  "minecraft:dirt"
+                  "minecraft:dirt",
+                  "minecraft:coarse_dirt",
+                  "minecraft:rooted_dirt",
+                  "minecraft:podzol",
+                  "minecraft:packed_mud"
                 ],
                 "offset": [
                   0,
@@ -138,7 +166,11 @@
                 "blocks": [
                   "minecraft:grass_block",
                   "minecraft:stone",
-                  "minecraft:dirt"
+                  "minecraft:dirt",
+                  "minecraft:coarse_dirt",
+                  "minecraft:rooted_dirt",
+                  "minecraft:podzol",
+                  "minecraft:packed_mud"
                 ],
                 "offset": [
                   1,
@@ -151,7 +183,11 @@
                 "blocks": [
                   "minecraft:grass_block",
                   "minecraft:stone",
-                  "minecraft:dirt"
+                  "minecraft:dirt",
+                  "minecraft:coarse_dirt",
+                  "minecraft:rooted_dirt",
+                  "minecraft:podzol",
+                  "minecraft:packed_mud"
                 ],
                 "offset": [
                   -1,
@@ -164,7 +200,11 @@
                 "blocks": [
                   "minecraft:grass_block",
                   "minecraft:stone",
-                  "minecraft:dirt"
+                  "minecraft:dirt",
+                  "minecraft:coarse_dirt",
+                  "minecraft:rooted_dirt",
+                  "minecraft:podzol",
+                  "minecraft:packed_mud"
                 ],
                 "offset": [
                   1,
@@ -177,7 +217,11 @@
                 "blocks": [
                   "minecraft:grass_block",
                   "minecraft:stone",
-                  "minecraft:dirt"
+                  "minecraft:dirt",
+                  "minecraft:coarse_dirt",
+                  "minecraft:rooted_dirt",
+                  "minecraft:podzol",
+                  "minecraft:packed_mud"
                 ],
                 "offset": [
                   -1,

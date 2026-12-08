@@ -125,30 +125,23 @@
     ]
   },
   "features": [
-    [
-      "bloomingnature:grass/bluff_grass_patch_placed",
-      "bloomingnature:grass/dense_grass_patch_placed"
-    ],
-    [
-      "bloomingnature:trees/cypress_fields_trees_checked",
-      "bloomingnature:flowers/cypress_fields_flower_patch_placed"
-    ],
+    [],
     [
       "minecraft:lake_lava_underground"
     ],
     [
-      "minecraft:amethyst_geode"
-    ],
-    [
-      "minecraft:monster_room",
-      "minecraft:monster_room_deep"
-    ],
-    [
+      "minecraft:amethyst_geode",
       "bloomingnature:arid/marlstone_rock_placed",
       "bloomingnature:arid/marlstone_boulders_placed",
       "bloomingnature:arid/marlstone_slabs_placed",
       "bloomingnature:arid/andesite_pile_placed"
     ],
+    [
+      "minecraft:monster_room",
+      "minecraft:monster_room_deep"
+    ],
+    [],
+    [],
     [
       "minecraft:ore_dirt",
       "minecraft:ore_gravel",
@@ -187,7 +180,14 @@
       "minecraft:spring_water"
     ],
     [
-      "minecraft:glow_lichen"
+      "minecraft:glow_lichen",
+      "bloomingnature:trees/cypress_grove_checked",
+      "bloomingnature:trees/cypress_fields_trees_checked",
+      "bloomingnature:flowers/cypress_fields_munstead_patch_placed",
+      "bloomingnature:flowers/cypress_fields_genisteae_patch_placed",
+      "bloomingnature:flowers/cypress_fields_poppy_patch_placed",
+      "bloomingnature:grass/bluff_grass_patch_placed",
+      "bloomingnature:grass/dense_grass_patch_placed"
     ],
     [
       "minecraft:freeze_top_layer"

@@ -1,0 +1,12 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "minecraft:river",
+  "features": [
+    "bloomingnature:temperate/stone_boulder_placed",
+    "bloomingnature:temperate/stone_slabs_placed",
+    "bloomingnature:temperate/ore_travertine_placed",
+    "bloomingnature:temperate/stone_pile_placed",
+    "bloomingnature:temperate/mud_disk_placed"
+  ],
+  "step": "local_modifications"
+}

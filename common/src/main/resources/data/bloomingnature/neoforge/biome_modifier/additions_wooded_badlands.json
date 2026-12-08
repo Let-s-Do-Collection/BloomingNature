@@ -1,0 +1,8 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "minecraft:wooded_badlands",
+  "features": [
+    "bloomingnature:trees/wooded_badlands_trees_checked"
+  ],
+  "step": "vegetal_decoration"
+}

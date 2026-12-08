@@ -3,13 +3,14 @@ package net.satisfy.bloomingnature.core.world.biome.cold.surface;
 import net.satisfy.bloomingnature.core.world.biome.CliffFace;
 import net.satisfy.bloomingnature.core.world.biome.SupportedColumn;
 import net.satisfy.bloomingnature.core.world.biome.SurfaceNoise;
+import net.satisfy.bloomingnature.core.world.biome.SurfaceSlope;
 import com.terraformersmc.biolith.api.surface.BiolithSurfaceBuilder;
-import com.terraformersmc.biolith.api.surface.SurfaceGeneration;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeManager;
 import net.minecraft.world.level.biome.Biomes;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.BlockColumn;
@@ -17,10 +18,16 @@ import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.satisfy.bloomingnature.BloomingNature;
 import net.satisfy.bloomingnature.core.registry.ObjectRegistry;
+import net.satisfy.bloomingnature.core.world.biome.BiomeSurfaces;
 import net.satisfy.bloomingnature.core.world.biome.BloomingNatureBiomeKeys;
 
 public final class ColdSurfaceBuilder extends BiolithSurfaceBuilder {
     public enum Profile {FEN, COLD_RIVER, TAIGA, OLD_GROWTH_SPRUCE_TAIGA, OLD_GROWTH_PINE_TAIGA, COLD_GRASSLAND, LARCH_FOREST, HIGHLAND_WOODS}
+
+    private static final SurfaceSlope.Cover COLD_GRASSLAND_SLOPE = SurfaceSlope.Cover.of(0.45f, new Block[]{Blocks.COARSE_DIRT, Blocks.COARSE_DIRT, Blocks.ROOTED_DIRT}, new Block[]{Blocks.COARSE_DIRT, Blocks.GRAVEL, Blocks.COARSE_DIRT, Blocks.GRAVEL});
+    private static final SurfaceSlope.Cover SPRUCE_SLOPE = SurfaceSlope.Cover.of(0.35f, new Block[]{Blocks.COARSE_DIRT, Blocks.COARSE_DIRT, Blocks.PODZOL, Blocks.ROOTED_DIRT}, new Block[]{Blocks.COARSE_DIRT, Blocks.COARSE_DIRT, Blocks.GRAVEL, Blocks.ROOTED_DIRT});
+    private static final SurfaceSlope.Cover TAIGA_SLOPE = SurfaceSlope.Cover.of(0.4f, new Block[]{Blocks.COARSE_DIRT, Blocks.PODZOL, Blocks.COARSE_DIRT, Blocks.ROOTED_DIRT}, new Block[]{Blocks.COARSE_DIRT, Blocks.GRAVEL, Blocks.COARSE_DIRT, Blocks.PODZOL});
+    private static final SurfaceSlope.Cover PINE_TAIGA_SLOPE = SurfaceSlope.Cover.of(0.4f, new Block[]{Blocks.COARSE_DIRT, Blocks.COARSE_DIRT, Blocks.PODZOL}, new Block[]{Blocks.COARSE_DIRT, Blocks.GRAVEL, Blocks.COARSE_DIRT, Blocks.GRAVEL});
 
     private final Profile profile;
 
@@ -56,6 +63,7 @@ public final class ColdSurfaceBuilder extends BiolithSurfaceBuilder {
         int heightWest = chunk.getHeight(Heightmap.Types.WORLD_SURFACE_WG, westX, localZ);
         int heightEast = chunk.getHeight(Heightmap.Types.WORLD_SURFACE_WG, eastX, localZ);
         int slope = Math.max(Math.max(Math.abs(topY - heightNorth), Math.abs(topY - heightSouth)), Math.max(Math.abs(topY - heightWest), Math.abs(topY - heightEast)));
+        int rise = SurfaceSlope.rise(chunk, localX, localZ);
 
         if (profile == ColdSurfaceBuilder.Profile.COLD_GRASSLAND) {
             for (int d = 0; d <= 4 && topY - d >= 0; d++) {
@@ -73,10 +81,7 @@ public final class ColdSurfaceBuilder extends BiolithSurfaceBuilder {
             for (int y = 0; y <= topY; y++) {
                 if (y != topY) continue;
 
-                if (slope >= 3) {
-                    column.setBlock(y, Blocks.GRASS_BLOCK.defaultBlockState());
-                    continue;
-                }
+                if (SurfaceSlope.paint(column, x, y, z, rise, COLD_GRASSLAND_SLOPE)) continue;
 
                 if (inPatch) {
                     int mix = mixIndex(x, y, z);
@@ -129,26 +134,15 @@ public final class ColdSurfaceBuilder extends BiolithSurfaceBuilder {
 
             for (int y = 0; y <= topY; y++) {
                 if (y != topY) continue;
-                var state = column.getBlock(y);
 
-                if (slope >= 3 && state.is(Blocks.STONE)) {
-                    int stoneIndex = mixIndex(x, y, z);
-                    if (stoneIndex < 35) {
-                        column.setBlock(y, Blocks.STONE.defaultBlockState());
-                    } else if (stoneIndex < 65) {
-                        column.setBlock(y, Blocks.COBBLESTONE.defaultBlockState());
-                    } else {
-                        column.setBlock(y, Blocks.MOSSY_COBBLESTONE.defaultBlockState());
-                    }
-                    continue;
-                }
+                if (SurfaceSlope.paint(column, x, y, z, rise, SPRUCE_SLOPE)) continue;
 
                 if (podzolNoise > 0.45f) {
                     column.setBlock(y, Blocks.PODZOL.defaultBlockState());
                     continue;
                 }
 
-                if (slope >= 2 || soilNoise > 0.35f) {
+                if (soilNoise > 0.6f) {
                     int coarseIndex = mixIndex(x, y, z);
                     if (coarseIndex < 10) {
                         column.setBlock(y, Blocks.ROOTED_DIRT.defaultBlockState());
@@ -163,11 +157,6 @@ public final class ColdSurfaceBuilder extends BiolithSurfaceBuilder {
                     if (y - 1 >= 0 && !column.getBlock(y - 1).isAir()) {
                         column.setBlock(y - 1, Blocks.DIRT.defaultBlockState());
                     }
-                    continue;
-                }
-
-                if (soilNoise > 0.25f) {
-                    column.setBlock(y, Blocks.DIRT.defaultBlockState());
                     continue;
                 }
 
@@ -201,12 +190,11 @@ public final class ColdSurfaceBuilder extends BiolithSurfaceBuilder {
                     if (y - 1 < 0 || column.getBlock(y - 1).isAir()) {
                         continue;
                     }
-                    int r = mixIndex(x, y, z);
-                    if (r < 40) column.setBlock(y, Blocks.STONE.defaultBlockState());
-                    else if (r < 70) column.setBlock(y, Blocks.COBBLESTONE.defaultBlockState());
-                    else column.setBlock(y, Blocks.MOSSY_COBBLESTONE.defaultBlockState());
+                    column.setBlock(y, smoothNoise(x + 211, z - 97, 0.09f) > 0.68f ? Blocks.MOSSY_COBBLESTONE.defaultBlockState() : Blocks.STONE.defaultBlockState());
                     continue;
                 }
+
+                if (SurfaceSlope.paint(column, x, y, z, rise, TAIGA_SLOPE)) continue;
 
                 if (soilNoise > 0.9f) {
                     column.setBlock(y, Blocks.ROOTED_DIRT.defaultBlockState());
@@ -319,6 +307,8 @@ public final class ColdSurfaceBuilder extends BiolithSurfaceBuilder {
                     }
                     continue;
                 }
+
+                if (SurfaceSlope.paint(column, x, y, z, rise, PINE_TAIGA_SLOPE)) continue;
 
                 if (mossNoise > 0.78f && slope <= 2) {
                     column.setBlock(y, ObjectRegistry.FOREST_MOSS.get().defaultBlockState());
@@ -447,37 +437,13 @@ public final class ColdSurfaceBuilder extends BiolithSurfaceBuilder {
     }
 
     public static void registerSurfaceRules() {
-        SurfaceGeneration.addSurfaceBuilder(
-                BloomingNature.identifier("cold_river"),
-                new ColdSurfaceBuilder(Profile.COLD_RIVER).setBiomeKey(BloomingNatureBiomeKeys.COLD_RIVER)
-        );
-        SurfaceGeneration.addSurfaceBuilder(
-                BloomingNature.identifier("old_growth_spruce_taiga"),
-                new ColdSurfaceBuilder(Profile.OLD_GROWTH_SPRUCE_TAIGA).setBiomeKey(Biomes.OLD_GROWTH_SPRUCE_TAIGA)
-        );
-        SurfaceGeneration.addSurfaceBuilder(
-                BloomingNature.identifier("taiga"),
-                new ColdSurfaceBuilder(Profile.TAIGA).setBiomeKey(Biomes.TAIGA)
-        );
-        SurfaceGeneration.addSurfaceBuilder(
-                BloomingNature.identifier("old_growth_pine_taiga"),
-                new ColdSurfaceBuilder(Profile.OLD_GROWTH_PINE_TAIGA).setBiomeKey(Biomes.OLD_GROWTH_PINE_TAIGA)
-        );
-        SurfaceGeneration.addSurfaceBuilder(
-                BloomingNature.identifier("cold_grassland"),
-                new ColdSurfaceBuilder(Profile.COLD_GRASSLAND).setBiomeKey(BloomingNatureBiomeKeys.COLD_GRASSLAND)
-        );
-        SurfaceGeneration.addSurfaceBuilder(
-                BloomingNature.identifier("larch_forest"),
-                new ColdSurfaceBuilder(Profile.LARCH_FOREST).setBiomeKey(BloomingNatureBiomeKeys.LARCH_FOREST)
-        );
-        SurfaceGeneration.addSurfaceBuilder(
-                BloomingNature.identifier("highland_woods"),
-                new ColdSurfaceBuilder(Profile.OLD_GROWTH_SPRUCE_TAIGA).setBiomeKey(BloomingNatureBiomeKeys.HIGHLAND_WOODS)
-        );
-        SurfaceGeneration.addSurfaceBuilder(
-                BloomingNature.identifier("fen"),
-                new ColdSurfaceBuilder(Profile.FEN).setBiomeKey(BloomingNatureBiomeKeys.FEN)
-        );
+        BiomeSurfaces.add("cold_river", BloomingNatureBiomeKeys.COLD_RIVER, new ColdSurfaceBuilder(Profile.COLD_RIVER));
+        BiomeSurfaces.add("old_growth_spruce_taiga", Biomes.OLD_GROWTH_SPRUCE_TAIGA, new ColdSurfaceBuilder(Profile.OLD_GROWTH_SPRUCE_TAIGA));
+        BiomeSurfaces.add("taiga", Biomes.TAIGA, new ColdSurfaceBuilder(Profile.TAIGA));
+        BiomeSurfaces.add("old_growth_pine_taiga", Biomes.OLD_GROWTH_PINE_TAIGA, new ColdSurfaceBuilder(Profile.OLD_GROWTH_PINE_TAIGA));
+        BiomeSurfaces.add("cold_grassland", BloomingNatureBiomeKeys.COLD_GRASSLAND, new ColdSurfaceBuilder(Profile.COLD_GRASSLAND));
+        BiomeSurfaces.add("larch_forest", BloomingNatureBiomeKeys.LARCH_FOREST, new ColdSurfaceBuilder(Profile.LARCH_FOREST));
+        BiomeSurfaces.add("highland_woods", BloomingNatureBiomeKeys.HIGHLAND_WOODS, new ColdSurfaceBuilder(Profile.OLD_GROWTH_SPRUCE_TAIGA));
+        BiomeSurfaces.add("fen", BloomingNatureBiomeKeys.FEN, new ColdSurfaceBuilder(Profile.FEN));
     }
 }

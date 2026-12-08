@@ -123,26 +123,22 @@
     ]
   },
   "features": [
-    [
-      "bloomingnature:grass/dense_grass_patch_placed",
-      "bloomingnature:trees/brushland_trees_checked"
-    ],
     [],
     [
       "minecraft:lake_lava_underground"
     ],
     [
-      "minecraft:amethyst_geode"
+      "minecraft:amethyst_geode",
+      "bloomingnature:arid/marlstone_rock_placed",
+      "bloomingnature:arid/granite_boulders_placed",
+      "bloomingnature:arid/granite_slabs_placed"
     ],
     [
       "minecraft:monster_room",
       "minecraft:monster_room_deep"
     ],
-    [
-      "bloomingnature:arid/marlstone_rock_placed",
-      "bloomingnature:arid/granite_boulders_placed",
-      "bloomingnature:arid/granite_slabs_placed"
-    ],
+    [],
+    [],
     [
       "minecraft:ore_dirt",
       "minecraft:ore_gravel",
@@ -179,7 +175,9 @@
       "minecraft:spring_water"
     ],
     [
-      "minecraft:glow_lichen"
+      "minecraft:glow_lichen",
+      "bloomingnature:trees/brushland_trees_checked",
+      "bloomingnature:grass/dense_grass_patch_placed"
     ],
     [
       "minecraft:freeze_top_layer"

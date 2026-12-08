@@ -25,6 +25,7 @@ public final class MistFog {
     private static final int HOLLOW_MAX_HEIGHT_ABOVE_GROUND = 6;
     private static final float HOLLOW_MIN_DEPTH = 1.0F;
     private static final float HOLLOW_FULL_DEPTH = 5.0F;
+    private static final float MIN_VISIBLE_BLOCKS = 48.0F;
 
     private MistFog() {
     }
@@ -51,6 +52,10 @@ public final class MistFog {
             end = Math.min(end, Mth.lerp(hollow, renderDistance, renderDistance * PlatformHelper.hollowEndPercent() / 100.0F));
         }
         end = Mth.lerp(skyExposure(level, cameraPos), renderDistance, end);
+        end = Math.max(end, Math.min(renderDistance, MIN_VISIBLE_BLOCKS));
+        if (!Float.isFinite(end)) {
+            return null;
+        }
         return end < renderDistance - 1.0F ? fog(start, end) : null;
     }
 

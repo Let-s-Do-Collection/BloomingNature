@@ -1,0 +1,9 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "minecraft:desert",
+  "features": [
+    "bloomingnature:arid/slate_boulder_placed",
+    "bloomingnature:arid/slate_slabs_placed"
+  ],
+  "step": "local_modifications"
+}

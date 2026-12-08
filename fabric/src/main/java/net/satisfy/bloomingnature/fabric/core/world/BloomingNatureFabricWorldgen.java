@@ -110,10 +110,10 @@ public final class BloomingNatureFabricWorldgen {
             if (PlatformHelper.enableBiomeColors() && json.has("foliage_color")) {
                 context.getEffects().setFoliageColor(json.get("foliage_color").getAsInt());
             }
-            if (json.has("water_color")) {
+            if (PlatformHelper.enableWaterColors() && json.has("water_color")) {
                 context.getEffects().setWaterColor(json.get("water_color").getAsInt());
             }
-            if (json.has("water_fog_color")) {
+            if (PlatformHelper.enableWaterColors() && json.has("water_fog_color")) {
                 context.getEffects().setWaterFogColor(json.get("water_fog_color").getAsInt());
             }
         });

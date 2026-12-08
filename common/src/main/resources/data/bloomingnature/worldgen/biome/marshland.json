@@ -38,7 +38,8 @@
       "minecraft:lake_lava_underground"
     ],
     [
-      "minecraft:amethyst_geode"
+      "minecraft:amethyst_geode",
+      "bloomingnature:wet/water_puddle_placed"
     ],
     [
       "minecraft:fossil_upper",
@@ -46,14 +47,7 @@
       "minecraft:monster_room",
       "minecraft:monster_room_deep"
     ],
-    [
-      "bloomingnature:vegetation/marsh_reeds_placed",
-      "bloomingnature:vegetation/floating_leaves_patch_placed",
-      "bloomingnature:wet/moss_carpet_placed",
-      "bloomingnature:wet/water_puddle_placed",
-      "bloomingnature:grass/wet_grass_patch_placed",
-      "bloomingnature:flowers/swamp_flower_patch_placed"
-    ],
+    [],
     [],
     [
       "minecraft:ore_dirt",
@@ -90,7 +84,6 @@
       "minecraft:spring_lava"
     ],
     [
-      "bloomingnature:trees/marshland_trees_checked",
       "minecraft:glow_lichen",
       "minecraft:patch_dead_bush",
       "minecraft:patch_waterlily",
@@ -100,7 +93,19 @@
       "minecraft:red_mushroom_normal",
       "minecraft:patch_sugar_cane_swamp",
       "minecraft:patch_pumpkin",
-      "minecraft:seagrass_swamp"
+      "minecraft:seagrass_swamp",
+      "bloomingnature:trees/marshland_trees_checked",
+      "bloomingnature:vegetation/marsh_reeds_placed",
+      "bloomingnature:flowers/swamp_blue_orchid_patch_placed",
+      "bloomingnature:flowers/swamp_white_orchid_patch_placed",
+      "bloomingnature:flowers/swamp_anemone_patch_placed",
+      "bloomingnature:flowers/swamp_joe_pye_patch_placed",
+      "bloomingnature:flowers/swamp_foxglove_pink_patch_placed",
+      "bloomingnature:flowers/swamp_freesia_pink_patch_placed",
+      "bloomingnature:flowers/swamp_cardinal_patch_placed",
+      "bloomingnature:vegetation/floating_leaves_patch_placed",
+      "bloomingnature:grass/wet_grass_patch_placed",
+      "bloomingnature:wet/moss_carpet_placed"
     ],
     [
       "minecraft:freeze_top_layer"

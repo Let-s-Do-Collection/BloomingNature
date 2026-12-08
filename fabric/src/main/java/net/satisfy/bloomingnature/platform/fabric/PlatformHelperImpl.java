@@ -107,6 +107,10 @@ public class PlatformHelperImpl extends PlatformHelper {
         return bloomingNatureConfig().misc.enableBiomeColors;
     }
 
+    public static boolean enableWaterColors() {
+        return bloomingNatureConfig().misc.enableWaterColors;
+    }
+
     public static boolean hasBiomeFog(String biome) {
         BloomingNatureFabricConfig.FogSettings fog = bloomingNatureConfig().fog;
         return switch (biome) {
@@ -156,6 +160,41 @@ public class PlatformHelperImpl extends PlatformHelper {
             case "aspen_forest" -> biomes.aspenForest;
             case "fen" -> biomes.fen;
             case "highland_woods" -> biomes.highlandWoods;
+            default -> true;
+        };
+    }
+
+    public static boolean hasCustomSurface(String biome) {
+        BloomingNatureFabricConfig.SurfaceSettings surface = bloomingNatureConfig().surface;
+        return switch (biome) {
+            case "minecraft:plains" -> surface.surfacePlains;
+            case "minecraft:sunflower_plains" -> surface.surfaceSunflowerPlains;
+            case "minecraft:forest" -> surface.surfaceForest;
+            case "minecraft:birch_forest" -> surface.surfaceBirchForest;
+            case "minecraft:old_growth_birch_forest" -> surface.surfaceOldGrowthBirchForest;
+            case "minecraft:dark_forest" -> surface.surfaceDarkForest;
+            case "minecraft:river" -> surface.surfaceRiver;
+            case "minecraft:stony_shore" -> surface.surfaceStonyShore;
+            case "minecraft:taiga" -> surface.surfaceTaiga;
+            case "minecraft:old_growth_spruce_taiga" -> surface.surfaceOldGrowthSpruceTaiga;
+            case "minecraft:old_growth_pine_taiga" -> surface.surfaceOldGrowthPineTaiga;
+            case "minecraft:desert" -> surface.surfaceDesert;
+            case "minecraft:jungle" -> surface.surfaceJungle;
+            case "minecraft:sparse_jungle" -> surface.surfaceSparseJungle;
+            case "minecraft:swamp" -> surface.surfaceSwamp;
+            case "bloomingnature:aspen_forest" -> surface.surfaceAspenForest;
+            case "bloomingnature:larch_forest" -> surface.surfaceLarchForest;
+            case "bloomingnature:highland_woods" -> surface.surfaceHighlandWoods;
+            case "bloomingnature:cold_grassland" -> surface.surfaceColdGrassland;
+            case "bloomingnature:cold_river" -> surface.surfaceColdRiver;
+            case "bloomingnature:fen" -> surface.surfaceFen;
+            case "bloomingnature:cypress_fields" -> surface.surfaceCypressFields;
+            case "bloomingnature:brushland" -> surface.surfaceBrushland;
+            case "bloomingnature:baobab_savanna" -> surface.surfaceBaobabSavanna;
+            case "bloomingnature:desert_oasis" -> surface.surfaceDesertOasis;
+            case "bloomingnature:desert_river" -> surface.surfaceDesertRiver;
+            case "bloomingnature:jungle_river" -> surface.surfaceJungleRiver;
+            case "bloomingnature:marshland" -> surface.surfaceMarshland;
             default -> true;
         };
     }

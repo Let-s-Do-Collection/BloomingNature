@@ -2,11 +2,10 @@
   "feature": "bloomingnature:trees/cherry_grove_trees",
   "placement": [
     {
-      "type": "minecraft:count",
-      "count": {
-        "type": "minecraft:constant",
-        "value": 9
-      }
+      "type": "minecraft:noise_threshold_count",
+      "noise_level": 0.0,
+      "below_noise": 4,
+      "above_noise": 13
     },
     {
       "type": "minecraft:in_square"

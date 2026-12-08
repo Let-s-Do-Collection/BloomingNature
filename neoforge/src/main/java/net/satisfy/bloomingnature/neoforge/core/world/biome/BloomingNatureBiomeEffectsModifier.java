@@ -47,8 +47,10 @@ public record BloomingNatureBiomeEffectsModifier(
             grassColor.ifPresent(effects::grassColorOverride);
             foliageColor.ifPresent(effects::foliageColorOverride);
         }
-        waterColor.ifPresent(effects::waterColor);
-        waterFogColor.ifPresent(effects::waterFogColor);
+        if (PlatformHelper.enableWaterColors()) {
+            waterColor.ifPresent(effects::waterColor);
+            waterFogColor.ifPresent(effects::waterFogColor);
+        }
     }
 
     @Override

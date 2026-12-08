@@ -2,11 +2,10 @@
   "feature": "bloomingnature:trees/jungle_trees",
   "placement": [
     {
-      "type": "minecraft:count",
-      "count": {
-        "type": "minecraft:constant",
-        "value": 38
-      }
+      "type": "minecraft:noise_threshold_count",
+      "noise_level": 0.0,
+      "below_noise": 24,
+      "above_noise": 50
     },
     {
       "type": "minecraft:in_square"
@@ -18,6 +17,341 @@
     {
       "type": "minecraft:heightmap",
       "heightmap": "OCEAN_FLOOR"
+    },
+    {
+      "type": "minecraft:block_predicate_filter",
+      "predicate": {
+        "type": "minecraft:not",
+        "predicate": {
+          "type": "minecraft:any_of",
+          "predicates": [
+            {
+              "type": "minecraft:matching_block_tag",
+              "offset": [
+                -2,
+                0,
+                0
+              ],
+              "tag": "minecraft:logs"
+            },
+            {
+              "type": "minecraft:matching_block_tag",
+              "offset": [
+                -1,
+                0,
+                -1
+              ],
+              "tag": "minecraft:logs"
+            },
+            {
+              "type": "minecraft:matching_block_tag",
+              "offset": [
+                -1,
+                0,
+                0
+              ],
+              "tag": "minecraft:logs"
+            },
+            {
+              "type": "minecraft:matching_block_tag",
+              "offset": [
+                -1,
+                0,
+                1
+              ],
+              "tag": "minecraft:logs"
+            },
+            {
+              "type": "minecraft:matching_block_tag",
+              "offset": [
+                0,
+                0,
+                -2
+              ],
+              "tag": "minecraft:logs"
+            },
+            {
+              "type": "minecraft:matching_block_tag",
+              "offset": [
+                0,
+                0,
+                -1
+              ],
+              "tag": "minecraft:logs"
+            },
+            {
+              "type": "minecraft:matching_block_tag",
+              "offset": [
+                0,
+                0,
+                1
+              ],
+              "tag": "minecraft:logs"
+            },
+            {
+              "type": "minecraft:matching_block_tag",
+              "offset": [
+                0,
+                0,
+                2
+              ],
+              "tag": "minecraft:logs"
+            },
+            {
+              "type": "minecraft:matching_block_tag",
+              "offset": [
+                1,
+                0,
+                -1
+              ],
+              "tag": "minecraft:logs"
+            },
+            {
+              "type": "minecraft:matching_block_tag",
+              "offset": [
+                1,
+                0,
+                0
+              ],
+              "tag": "minecraft:logs"
+            },
+            {
+              "type": "minecraft:matching_block_tag",
+              "offset": [
+                1,
+                0,
+                1
+              ],
+              "tag": "minecraft:logs"
+            },
+            {
+              "type": "minecraft:matching_block_tag",
+              "offset": [
+                2,
+                0,
+                0
+              ],
+              "tag": "minecraft:logs"
+            },
+            {
+              "type": "minecraft:matching_block_tag",
+              "offset": [
+                -2,
+                1,
+                0
+              ],
+              "tag": "minecraft:logs"
+            },
+            {
+              "type": "minecraft:matching_block_tag",
+              "offset": [
+                -1,
+                1,
+                -1
+              ],
+              "tag": "minecraft:logs"
+            },
+            {
+              "type": "minecraft:matching_block_tag",
+              "offset": [
+                -1,
+                1,
+                0
+              ],
+              "tag": "minecraft:logs"
+            },
+            {
+              "type": "minecraft:matching_block_tag",
+              "offset": [
+                -1,
+                1,
+                1
+              ],
+              "tag": "minecraft:logs"
+            },
+            {
+              "type": "minecraft:matching_block_tag",
+              "offset": [
+                0,
+                1,
+                -2
+              ],
+              "tag": "minecraft:logs"
+            },
+            {
+              "type": "minecraft:matching_block_tag",
+              "offset": [
+                0,
+                1,
+                -1
+              ],
+              "tag": "minecraft:logs"
+            },
+            {
+              "type": "minecraft:matching_block_tag",
+              "offset": [
+                0,
+                1,
+                1
+              ],
+              "tag": "minecraft:logs"
+            },
+            {
+              "type": "minecraft:matching_block_tag",
+              "offset": [
+                0,
+                1,
+                2
+              ],
+              "tag": "minecraft:logs"
+            },
+            {
+              "type": "minecraft:matching_block_tag",
+              "offset": [
+                1,
+                1,
+                -1
+              ],
+              "tag": "minecraft:logs"
+            },
+            {
+              "type": "minecraft:matching_block_tag",
+              "offset": [
+                1,
+                1,
+                0
+              ],
+              "tag": "minecraft:logs"
+            },
+            {
+              "type": "minecraft:matching_block_tag",
+              "offset": [
+                1,
+                1,
+                1
+              ],
+              "tag": "minecraft:logs"
+            },
+            {
+              "type": "minecraft:matching_block_tag",
+              "offset": [
+                2,
+                1,
+                0
+              ],
+              "tag": "minecraft:logs"
+            },
+            {
+              "type": "minecraft:matching_block_tag",
+              "offset": [
+                -2,
+                2,
+                0
+              ],
+              "tag": "minecraft:logs"
+            },
+            {
+              "type": "minecraft:matching_block_tag",
+              "offset": [
+                -1,
+                2,
+                -1
+              ],
+              "tag": "minecraft:logs"
+            },
+            {
+              "type": "minecraft:matching_block_tag",
+              "offset": [
+                -1,
+                2,
+                0
+              ],
+              "tag": "minecraft:logs"
+            },
+            {
+              "type": "minecraft:matching_block_tag",
+              "offset": [
+                -1,
+                2,
+                1
+              ],
+              "tag": "minecraft:logs"
+            },
+            {
+              "type": "minecraft:matching_block_tag",
+              "offset": [
+                0,
+                2,
+                -2
+              ],
+              "tag": "minecraft:logs"
+            },
+            {
+              "type": "minecraft:matching_block_tag",
+              "offset": [
+                0,
+                2,
+                -1
+              ],
+              "tag": "minecraft:logs"
+            },
+            {
+              "type": "minecraft:matching_block_tag",
+              "offset": [
+                0,
+                2,
+                1
+              ],
+              "tag": "minecraft:logs"
+            },
+            {
+              "type": "minecraft:matching_block_tag",
+              "offset": [
+                0,
+                2,
+                2
+              ],
+              "tag": "minecraft:logs"
+            },
+            {
+              "type": "minecraft:matching_block_tag",
+              "offset": [
+                1,
+                2,
+                -1
+              ],
+              "tag": "minecraft:logs"
+            },
+            {
+              "type": "minecraft:matching_block_tag",
+              "offset": [
+                1,
+                2,
+                0
+              ],
+              "tag": "minecraft:logs"
+            },
+            {
+              "type": "minecraft:matching_block_tag",
+              "offset": [
+                1,
+                2,
+                1
+              ],
+              "tag": "minecraft:logs"
+            },
+            {
+              "type": "minecraft:matching_block_tag",
+              "offset": [
+                2,
+                2,
+                0
+              ],
+              "tag": "minecraft:logs"
+            }
+          ]
+        }
+      }
     },
     {
       "type": "minecraft:biome"

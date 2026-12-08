@@ -3,7 +3,6 @@ package net.satisfy.bloomingnature.core.world.feature.configured.tree.foliage;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.valueproviders.IntProvider;
 import net.minecraft.world.level.LevelSimulatedReader;
@@ -29,67 +28,69 @@ public class CypressFoliagePlacer extends FoliagePlacer {
     }
 
     protected void createFoliage(LevelSimulatedReader level, FoliageSetter setter, RandomSource random, TreeConfiguration config, int trunkHeight, FoliageAttachment attachment, int foliageHeight, int radius, int topOffset) {
-        BlockPos anchor = attachment.pos();
-        BlockPos.MutableBlockPos pos = anchor.mutable();
-        int[] radii = new int[]{0, 0, 0, 0, 1, 1, 1, 1, 1, 2, 2, 2, 2, 1};
-        int layers = radii.length;
-        int endY = topOffset - (layers - 1);
-
-        for (int y = topOffset; y >= endY; y--) {
-            int dy = topOffset - y;
-            int ringRadius = radii[dy];
-            if (ringRadius == 0) {
-                pos.setWithOffset(anchor, 0, y, 0);
-                tryPlaceLeaf(level, setter, random, config, pos);
-                if (dy <= 2 && random.nextInt(5) == 0) {
-                    Direction d1 = Direction.Plane.HORIZONTAL.getRandomDirection(random);
-                    Direction d2 = random.nextBoolean() ? d1.getClockWise() : d1.getCounterClockWise();
-                    tryPlaceLeaf(level, setter, random, config, pos.relative(d1, 1).relative(d2, 1));
+        BlockPos top = attachment.pos();
+        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+        int spire = 1 + random.nextInt(3);
+        int columnTop = topOffset - spire;
+        for (int y = topOffset; y > columnTop; y--) {
+            place(level, setter, random, config, top, pos, 0, y, 0);
+        }
+        int bottom = -foliageHeight;
+        int span = Math.max(1, columnTop - bottom);
+        int belly = Math.max(1, radius);
+        for (int y = columnTop; y >= bottom; y--) {
+            float progress = (columnTop - y) / (float) span;
+            place(level, setter, random, config, top, pos, 0, y, 0);
+            placeCross(level, setter, random, config, top, pos, y, 1);
+            if (progress < 0.15F) {
+                continue;
+            }
+            if (progress > 0.62F && progress < 0.93F && belly >= 2) {
+                for (int dx = -1; dx <= 1; dx += 2) {
+                    for (int dz = -1; dz <= 1; dz += 2) {
+                        place(level, setter, random, config, top, pos, dx, y, dz);
+                    }
+                }
+                placeCross(level, setter, random, config, top, pos, y, 2);
+                for (int side = -1; side <= 1; side += 2) {
+                    for (int across = -1; across <= 1; across += 2) {
+                        if (random.nextInt(3) == 0) {
+                            place(level, setter, random, config, top, pos, 2 * side, y, across);
+                        }
+                        if (random.nextInt(3) == 0) {
+                            place(level, setter, random, config, top, pos, across, y, 2 * side);
+                        }
+                    }
                 }
                 continue;
             }
-            placeRing(level, setter, random, config, anchor, ringRadius, y, attachment.doubleTrunk(), dy, random);
-        }
-    }
-
-    private void placeRing(LevelSimulatedReader level, FoliageSetter setter, RandomSource random, TreeConfiguration config, BlockPos center, int ringRadius, int relY, boolean doubleTrunk, int layerIndex, RandomSource rng) {
-        int inflate = doubleTrunk ? 1 : 0;
-        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
-        boolean thin = ringRadius == 1;
-        boolean mid = ringRadius == 2;
-        boolean forceCardinals = layerIndex <= 6;
-        int skipOdds = thin ? 5 : (mid ? 7 : 8);
-
-        for (int dx = -ringRadius; dx <= ringRadius + inflate; dx++) {
-            for (int dz = -ringRadius; dz <= ringRadius + inflate; dz++) {
-                if (dx == 0 && dz == 0) continue;
-                int ax = Math.abs(dx);
-                int az = Math.abs(dz);
-                if ((float) (ax * ax + az * az) > (ringRadius + 0.25F) * (ringRadius + 0.25F)) continue;
-
-                boolean isCardinal = ax + az == 1;
-
-                if (!forceCardinals) {
-                    if (thin) {
-                        if (isCardinal && rng.nextInt(skipOdds + 1) == 0) continue;
-                        if (ax == 1 && az == 1 && rng.nextInt(skipOdds + 2) == 0) continue;
-                    } else if (mid) {
-                        if ((ax == ringRadius || az == ringRadius) && rng.nextInt(skipOdds + 1) == 0) continue;
-                    } else {
-                        if ((ax == ringRadius && az == ringRadius) || rng.nextInt(skipOdds + 3) == 0) continue;
+            for (int dx = -1; dx <= 1; dx += 2) {
+                for (int dz = -1; dz <= 1; dz += 2) {
+                    if (random.nextBoolean()) {
+                        place(level, setter, random, config, top, pos, dx, y, dz);
                     }
-                } else if (!isCardinal && thin && rng.nextInt(skipOdds + 2) == 0) {
-                    continue;
                 }
-
-                p.setWithOffset(center, dx, relY, dz);
-                tryPlaceLeaf(level, setter, random, config, p);
+            }
+            if (random.nextInt(5) == 0) {
+                place(level, setter, random, config, top, pos, random.nextBoolean() ? 1 : -1, y + 1, random.nextBoolean() ? 1 : -1);
             }
         }
     }
 
+    private void placeCross(LevelSimulatedReader level, FoliageSetter setter, RandomSource random, TreeConfiguration config, BlockPos top, BlockPos.MutableBlockPos pos, int y, int distance) {
+        place(level, setter, random, config, top, pos, distance, y, 0);
+        place(level, setter, random, config, top, pos, -distance, y, 0);
+        place(level, setter, random, config, top, pos, 0, y, distance);
+        place(level, setter, random, config, top, pos, 0, y, -distance);
+    }
+
+    private void place(LevelSimulatedReader level, FoliageSetter setter, RandomSource random, TreeConfiguration config, BlockPos top, BlockPos.MutableBlockPos pos, int dx, int dy, int dz) {
+        pos.setWithOffset(top, dx, dy, dz);
+        tryPlaceLeaf(level, setter, random, config, pos);
+    }
+
     public int foliageHeight(RandomSource random, int trunkHeight, TreeConfiguration config) {
-        return 14;
+        return Math.max(6, Math.round(trunkHeight * 0.72F));
     }
 
     protected boolean shouldSkipLocation(RandomSource random, int dx, int y, int dz, int radius, boolean doubleTrunk) {

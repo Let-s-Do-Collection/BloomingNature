@@ -59,6 +59,8 @@ public final class AridBiomeRegistry extends BiolithSurfaceBuilder {
 
         var depth = CriterionBuilder.value(BiomeParameterTargets.DEPTH, -0.20f, 0.35f);
 
+        var flat = CriterionBuilder.value(BiomeParameterTargets.EROSION, 0.05f, 1.0f);
+
         var nearColdBiomes = CriterionBuilder.anyOf(
                 CriterionBuilder.neighbor(Biomes.SNOWY_PLAINS),
                 CriterionBuilder.neighbor(Biomes.GROVE),
@@ -70,10 +72,10 @@ public final class AridBiomeRegistry extends BiolithSurfaceBuilder {
         var cypressCondition = CriterionBuilder.allOf(
                 warmTemperature,
                 depth,
+                flat,
                 CriterionBuilder.not(nearColdBiomes)
         );
 
         ConfiguredBiomePlacement.addSubOverworld(Biomes.SAVANNA, BloomingNatureBiomeKeys.CYPRESS_FIELDS, cypressCondition);
-        ConfiguredBiomePlacement.addSubOverworld(Biomes.SAVANNA_PLATEAU, BloomingNatureBiomeKeys.CYPRESS_FIELDS, cypressCondition);
     }
 }

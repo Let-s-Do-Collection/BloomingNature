@@ -17,6 +17,9 @@ public class BloomingNatureFabricConfig implements ConfigData {
     public BiomesSettings biomes = new BiomesSettings();
 
     @ConfigEntry.Gui.CollapsibleObject
+    public SurfaceSettings surface = new SurfaceSettings();
+
+    @ConfigEntry.Gui.CollapsibleObject
     public EffectsSettings effects = new EffectsSettings();
 
     @ConfigEntry.Gui.CollapsibleObject
@@ -191,6 +194,92 @@ public class BloomingNatureFabricConfig implements ConfigData {
         public boolean highlandWoods = true;
     }
 
+    public static class SurfaceSettings {
+        @ConfigEntry.Gui.Tooltip
+        public boolean surfacePlains = true;
+
+        @ConfigEntry.Gui.Tooltip
+        public boolean surfaceSunflowerPlains = true;
+
+        @ConfigEntry.Gui.Tooltip
+        public boolean surfaceForest = true;
+
+        @ConfigEntry.Gui.Tooltip
+        public boolean surfaceBirchForest = true;
+
+        @ConfigEntry.Gui.Tooltip
+        public boolean surfaceOldGrowthBirchForest = true;
+
+        @ConfigEntry.Gui.Tooltip
+        public boolean surfaceDarkForest = true;
+
+        @ConfigEntry.Gui.Tooltip
+        public boolean surfaceRiver = true;
+
+        @ConfigEntry.Gui.Tooltip
+        public boolean surfaceStonyShore = true;
+
+        @ConfigEntry.Gui.Tooltip
+        public boolean surfaceTaiga = true;
+
+        @ConfigEntry.Gui.Tooltip
+        public boolean surfaceOldGrowthSpruceTaiga = true;
+
+        @ConfigEntry.Gui.Tooltip
+        public boolean surfaceOldGrowthPineTaiga = true;
+
+        @ConfigEntry.Gui.Tooltip
+        public boolean surfaceDesert = true;
+
+        @ConfigEntry.Gui.Tooltip
+        public boolean surfaceJungle = true;
+
+        @ConfigEntry.Gui.Tooltip
+        public boolean surfaceSparseJungle = true;
+
+        @ConfigEntry.Gui.Tooltip
+        public boolean surfaceSwamp = true;
+
+        @ConfigEntry.Gui.Tooltip
+        public boolean surfaceAspenForest = true;
+
+        @ConfigEntry.Gui.Tooltip
+        public boolean surfaceLarchForest = true;
+
+        @ConfigEntry.Gui.Tooltip
+        public boolean surfaceHighlandWoods = true;
+
+        @ConfigEntry.Gui.Tooltip
+        public boolean surfaceColdGrassland = true;
+
+        @ConfigEntry.Gui.Tooltip
+        public boolean surfaceColdRiver = true;
+
+        @ConfigEntry.Gui.Tooltip
+        public boolean surfaceFen = true;
+
+        @ConfigEntry.Gui.Tooltip
+        public boolean surfaceCypressFields = true;
+
+        @ConfigEntry.Gui.Tooltip
+        public boolean surfaceBrushland = true;
+
+        @ConfigEntry.Gui.Tooltip
+        public boolean surfaceBaobabSavanna = true;
+
+        @ConfigEntry.Gui.Tooltip
+        public boolean surfaceDesertOasis = true;
+
+        @ConfigEntry.Gui.Tooltip
+        public boolean surfaceDesertRiver = true;
+
+        @ConfigEntry.Gui.Tooltip
+        public boolean surfaceJungleRiver = true;
+
+        @ConfigEntry.Gui.Tooltip
+        public boolean surfaceMarshland = true;
+    }
+
     public static class EffectsSettings {
         @ConfigEntry.Gui.CollapsibleObject
         public CompletionistBannerEffectSettings completionistBannerEffect = new CompletionistBannerEffectSettings();
@@ -222,6 +311,9 @@ public class BloomingNatureFabricConfig implements ConfigData {
 
         @ConfigEntry.Gui.Tooltip
         public boolean enableBiomeColors = true;
+
+        @ConfigEntry.Gui.Tooltip
+        public boolean enableWaterColors = true;
     }
 
     @Override

@@ -62,24 +62,20 @@
       }
     },
     "trunk_placer": {
-      "type": "bloomingnature:birch_trunk_placer",
+      "type": "minecraft:straight_trunk_placer",
       "base_height": 12,
       "height_rand_a": 3,
-      "height_rand_b": 0,
-      "crown_start": 0.35,
-      "max_branch_length": 2
+      "height_rand_b": 0
     },
     "foliage_placer": {
-      "type": "bloomingnature:birch_foliage_placer",
-      "radius": 0,
+      "type": "bloomingnature:slim_foliage_placer",
+      "radius": 2,
       "offset": 0,
-      "strand_length": {
+      "trunk_height": {
         "type": "minecraft:uniform",
-        "min_inclusive": 2,
-        "max_inclusive": 3
-      },
-      "crown_start": 0.35,
-      "mantle_radius": 2
+        "min_inclusive": 7,
+        "max_inclusive": 9
+      }
     },
     "ignore_vines": true,
     "force_dirt": false,
@@ -99,20 +95,6 @@
       }
     },
     "decorators": [
-      {
-        "type": "bloomingnature:cover_logs",
-        "block_provider": {
-          "type": "minecraft:simple_state_provider",
-          "state": {
-            "Name": "minecraft:birch_leaves",
-            "Properties": {
-              "persistent": "false",
-              "distance": "5"
-            }
-          }
-        },
-        "from_height": 0.35
-      },
       {
         "type": "minecraft:beehive",
         "probability": 0.05

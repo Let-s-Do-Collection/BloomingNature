@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:random_selector",
+  "config": {
+    "default": "bloomingnature:trees/oak/oak_tree_pine_small_checked",
+    "features": [
+      {
+        "chance": 0.4,
+        "feature": "bloomingnature:trees/oak/oak_tree_pine_mid_checked"
+      },
+      {
+        "chance": 0.15,
+        "feature": "bloomingnature:trees/oak/oak_bush_checked"
+      }
+    ]
+  }
+}

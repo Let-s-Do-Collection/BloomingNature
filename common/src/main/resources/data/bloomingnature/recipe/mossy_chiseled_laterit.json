@@ -1,17 +1,17 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#",
+    "#"
+  ],
   "key": {
     "#": {
       "item": "bloomingnature:mossy_laterit_brick_slab"
     }
   },
-  "pattern": [
-    "## ",
-    "## "
-  ],
   "result": {
-    "count": 4,
-    "id": "bloomingnature:mossy_chiseled_laterit"
-  },
-  "show_notification": true
+    "id": "bloomingnature:mossy_chiseled_laterit",
+    "count": 1
+  }
 }

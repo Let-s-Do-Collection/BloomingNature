@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "minecraft:dark_forest",
+  "features": [
+    "bloomingnature:temperate/stone_boulder_placed",
+    "bloomingnature:temperate/stone_slabs_placed",
+    "bloomingnature:temperate/stone_pile_placed"
+  ],
+  "step": "local_modifications"
+}

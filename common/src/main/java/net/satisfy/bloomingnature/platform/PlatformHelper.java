@@ -114,12 +114,22 @@ public class PlatformHelper {
     }
 
     @ExpectPlatform
+    public static boolean enableWaterColors() {
+        throw new AssertionError();
+    }
+
+    @ExpectPlatform
     public static boolean hasBiomeFog(String biome) {
         throw new AssertionError();
     }
 
     @ExpectPlatform
     public static boolean isBiomeEnabled(String biome) {
+        throw new AssertionError();
+    }
+
+    @ExpectPlatform
+    public static boolean hasCustomSurface(String biome) {
         throw new AssertionError();
     }
 }

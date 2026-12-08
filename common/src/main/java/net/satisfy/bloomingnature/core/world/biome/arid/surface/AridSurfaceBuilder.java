@@ -3,23 +3,29 @@ package net.satisfy.bloomingnature.core.world.biome.arid.surface;
 import net.satisfy.bloomingnature.core.world.biome.CliffFace;
 import net.satisfy.bloomingnature.core.world.biome.SupportedColumn;
 import net.satisfy.bloomingnature.core.world.biome.SurfaceNoise;
+import net.satisfy.bloomingnature.core.world.biome.SurfaceSlope;
 import com.terraformersmc.biolith.api.surface.BiolithSurfaceBuilder;
-import com.terraformersmc.biolith.api.surface.SurfaceGeneration;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeManager;
 import net.minecraft.world.level.biome.Biomes;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.chunk.BlockColumn;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.satisfy.bloomingnature.BloomingNature;
 import net.satisfy.bloomingnature.core.registry.ObjectRegistry;
+import net.satisfy.bloomingnature.core.world.biome.BiomeSurfaces;
 import net.satisfy.bloomingnature.core.world.biome.BloomingNatureBiomeKeys;
 
 public final class AridSurfaceBuilder extends BiolithSurfaceBuilder {
     public enum Profile {CYPRESS_FIELDS, BRUSHLAND, BAOBAB_SAVANNA, DESERT_OASIS, DESERT, DESERT_RIVER}
+
+    private static final SurfaceSlope.Cover CYPRESS_FIELDS_SLOPE = SurfaceSlope.Cover.of(0.4f, new Block[]{Blocks.COARSE_DIRT, Blocks.COARSE_DIRT, Blocks.ROOTED_DIRT}, new Block[]{Blocks.COARSE_DIRT, Blocks.COARSE_DIRT, Blocks.GRAVEL, Blocks.WHITE_TERRACOTTA});
+    private static final SurfaceSlope.Cover BRUSHLAND_SLOPE = SurfaceSlope.Cover.of(0.35f, new Block[]{Blocks.COARSE_DIRT, Blocks.COARSE_DIRT, Blocks.ROOTED_DIRT}, new Block[]{Blocks.COARSE_DIRT, Blocks.COARSE_DIRT, Blocks.GRAVEL, Blocks.ROOTED_DIRT});
+    private static final SurfaceSlope.Cover BAOBAB_SAVANNA_SLOPE = SurfaceSlope.Cover.of(0.35f, new Block[]{Blocks.COARSE_DIRT, Blocks.COARSE_DIRT, Blocks.ROOTED_DIRT}, new Block[]{Blocks.COARSE_DIRT, Blocks.COARSE_DIRT, Blocks.TERRACOTTA, Blocks.GRAVEL});
 
     private final Profile profile;
 
@@ -56,6 +62,7 @@ public final class AridSurfaceBuilder extends BiolithSurfaceBuilder {
         int heightWest = chunk.getHeight(Heightmap.Types.WORLD_SURFACE_WG, westX, localZ);
         int heightEast = chunk.getHeight(Heightmap.Types.WORLD_SURFACE_WG, eastX, localZ);
         int slope = Math.max(Math.max(Math.abs(topY - heightNorth), Math.abs(topY - heightSouth)), Math.max(Math.abs(topY - heightWest), Math.abs(topY - heightEast)));
+        int rise = SurfaceSlope.rise(chunk, localX, localZ);
 
         for (int d = 0; d <= 4 && topY - d >= 0; d++) {
             if (column.getBlock(topY - d).getFluidState().is(FluidTags.WATER)) return;
@@ -78,32 +85,7 @@ public final class AridSurfaceBuilder extends BiolithSurfaceBuilder {
             for (int y = 0; y <= topY; y++) {
                 if (y != topY) continue;
 
-                if (slope >= 3) {
-                    int cliffDepth = 3 + random.nextInt(3);
-                    for (int depthStep = 0; depthStep < cliffDepth; depthStep++) {
-                        int cliffY = y - depthStep;
-                        if (cliffY < 0) break;
-                        var current = column.getBlock(cliffY);
-                        if (current.isAir() || !current.getFluidState().isEmpty()) break;
-
-                        int r = mixIndex(x, cliffY, z);
-                        if (r < 20) {
-                            column.setBlock(cliffY, ObjectRegistry.MOSSY_COBBLED_MARLSTONE.get().defaultBlockState());
-                        } else if (r < 50) {
-                            column.setBlock(cliffY, ObjectRegistry.COBBLED_MARLSTONE.get().defaultBlockState());
-                        } else {
-                            column.setBlock(cliffY, ObjectRegistry.MARLSTONE.get().defaultBlockState());
-                        }
-
-                        if (cliffY - 1 >= 0) {
-                            var below = column.getBlock(cliffY - 1);
-                            if (below.is(Blocks.DIRT) || below.is(Blocks.GRASS_BLOCK) || below.is(Blocks.COARSE_DIRT)) {
-                                column.setBlock(cliffY - 1, ObjectRegistry.MARLSTONE.get().defaultBlockState());
-                            }
-                        }
-                    }
-                    continue;
-                }
+                if (SurfaceSlope.paint(column, x, y, z, rise, CYPRESS_FIELDS_SLOPE)) continue;
 
                 if (mask <= 0.70f) {
                     column.setBlock(y, Blocks.GRASS_BLOCK.defaultBlockState());
@@ -139,15 +121,7 @@ public final class AridSurfaceBuilder extends BiolithSurfaceBuilder {
 
             for (int y = 0; y <= topY; y++) {
                 if (y != topY) continue;
-                if (slope >= 3) {
-                    int cliffDepth = 3 + random.nextInt(3);
-                    for (int depthStep = 0; depthStep < cliffDepth && y - depthStep >= 0; depthStep++) {
-                        int cliffY = y - depthStep;
-                        int r = mixIndex(x, cliffY, z);
-                        column.setBlock(cliffY, r < 15 ? ObjectRegistry.MOSSY_COBBLED_MARLSTONE.get().defaultBlockState() : r < 40 ? ObjectRegistry.COBBLED_MARLSTONE.get().defaultBlockState() : ObjectRegistry.MARLSTONE.get().defaultBlockState());
-                    }
-                    continue;
-                }
+                if (SurfaceSlope.paint(column, x, y, z, rise, BRUSHLAND_SLOPE)) continue;
                 if (inPatch) {
                     int mix = mixIndex(x, y, z);
                     if (mix < 90) {
@@ -369,14 +343,7 @@ public final class AridSurfaceBuilder extends BiolithSurfaceBuilder {
             for (int y = 0; y <= topY; y++) {
                 if (y != topY) continue;
 
-                if (slope >= 3) {
-                    if (combined > 0.58f) {
-                        column.setBlock(y, Blocks.COARSE_DIRT.defaultBlockState());
-                    } else {
-                        column.setBlock(y, Blocks.GRASS_BLOCK.defaultBlockState());
-                    }
-                    continue;
-                }
+                if (SurfaceSlope.paint(column, x, y, z, rise, BAOBAB_SAVANNA_SLOPE)) continue;
 
                 boolean redBand = combined > 0.63f && patchNoise > 0.70f && redDetail > 0.5f;
                 boolean coarseCore = combined > 0.57f && patchNoise > 0.58f;
@@ -436,6 +403,8 @@ public final class AridSurfaceBuilder extends BiolithSurfaceBuilder {
                 continue;
             }
 
+            if (SurfaceSlope.paint(column, x, y, z, rise, CYPRESS_FIELDS_SLOPE)) continue;
+
             if (mask <= 0.70f) {
                 column.setBlock(y, Blocks.GRASS_BLOCK.defaultBlockState());
                 continue;
@@ -471,29 +440,11 @@ public final class AridSurfaceBuilder extends BiolithSurfaceBuilder {
     }
 
     public static void registerSurfaceRules() {
-        SurfaceGeneration.addSurfaceBuilder(
-                BloomingNature.identifier("cypress_fields"),
-                new AridSurfaceBuilder(Profile.CYPRESS_FIELDS).setBiomeKey(BloomingNatureBiomeKeys.CYPRESS_FIELDS)
-        );
-        SurfaceGeneration.addSurfaceBuilder(
-                BloomingNature.identifier("brushland"),
-                new AridSurfaceBuilder(Profile.BRUSHLAND).setBiomeKey(BloomingNatureBiomeKeys.BRUSHLANDS)
-        );
-        SurfaceGeneration.addSurfaceBuilder(
-                BloomingNature.identifier("baobab_savanna"),
-                new AridSurfaceBuilder(Profile.BAOBAB_SAVANNA).setBiomeKey(BloomingNatureBiomeKeys.BAOBAB_SAVANNA)
-        );
-        SurfaceGeneration.addSurfaceBuilder(
-                BloomingNature.identifier("desert_oasis"),
-                new AridSurfaceBuilder(Profile.DESERT_OASIS).setBiomeKey(BloomingNatureBiomeKeys.DESERT_OASIS)
-        );
-        SurfaceGeneration.addSurfaceBuilder(
-                BloomingNature.identifier("desert"),
-                new AridSurfaceBuilder(Profile.DESERT).setBiomeKey(Biomes.DESERT)
-        );
-        SurfaceGeneration.addSurfaceBuilder(
-                BloomingNature.identifier("desert_river"),
-                new AridSurfaceBuilder(Profile.DESERT_RIVER).setBiomeKey(BloomingNatureBiomeKeys.DESERT_RIVER)
-        );
+        BiomeSurfaces.add("cypress_fields", BloomingNatureBiomeKeys.CYPRESS_FIELDS, new AridSurfaceBuilder(Profile.CYPRESS_FIELDS));
+        BiomeSurfaces.add("brushland", BloomingNatureBiomeKeys.BRUSHLANDS, new AridSurfaceBuilder(Profile.BRUSHLAND));
+        BiomeSurfaces.add("baobab_savanna", BloomingNatureBiomeKeys.BAOBAB_SAVANNA, new AridSurfaceBuilder(Profile.BAOBAB_SAVANNA));
+        BiomeSurfaces.add("desert_oasis", BloomingNatureBiomeKeys.DESERT_OASIS, new AridSurfaceBuilder(Profile.DESERT_OASIS));
+        BiomeSurfaces.add("desert", Biomes.DESERT, new AridSurfaceBuilder(Profile.DESERT));
+        BiomeSurfaces.add("desert_river", BloomingNatureBiomeKeys.DESERT_RIVER, new AridSurfaceBuilder(Profile.DESERT_RIVER));
     }
 }

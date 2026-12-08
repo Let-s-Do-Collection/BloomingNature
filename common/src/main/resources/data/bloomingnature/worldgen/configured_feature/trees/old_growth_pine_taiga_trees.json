@@ -4,11 +4,11 @@
     "default": "bloomingnature:trees/spruce/spruce_tree_pine_mid_checked",
     "features": [
       {
-        "chance": 0.33333334,
-        "feature": "minecraft:mega_spruce_checked"
+        "chance": 0.2,
+        "feature": "bloomingnature:trees/spruce/mega_spruce_tree_mid_checked"
       },
       {
-        "chance": 0.33333334,
+        "chance": 0.5,
         "feature": "bloomingnature:trees/spruce/spruce_tree_pine_tall_checked"
       }
     ]

@@ -1,0 +1,8 @@
+{
+  "type": "neoforge:remove_features",
+  "biomes": "minecraft:wooded_badlands",
+  "features": [
+    "minecraft:trees_badlands"
+  ],
+  "steps": "vegetal_decoration"
+}

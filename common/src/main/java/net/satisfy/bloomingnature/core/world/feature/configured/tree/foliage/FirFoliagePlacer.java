@@ -20,17 +20,20 @@ public class FirFoliagePlacer extends FoliagePlacer {
             .and(Codec.intRange(0, 8).fieldOf("bare_height").forGetter(p -> p.bareHeight))
             .and(Codec.intRange(2, 6).fieldOf("max_radius").forGetter(p -> p.maxRadius))
             .and(Codec.BOOL.fieldOf("young").orElse(false).forGetter(p -> p.young))
+            .and(Codec.BOOL.fieldOf("droop").orElse(false).forGetter(p -> p.droop))
             .apply(i, FirFoliagePlacer::new));
 
     private final int bareHeight;
     private final int maxRadius;
     private final boolean young;
+    private final boolean droop;
 
-    public FirFoliagePlacer(IntProvider radius, IntProvider offset, int bareHeight, int maxRadius, boolean young) {
+    public FirFoliagePlacer(IntProvider radius, IntProvider offset, int bareHeight, int maxRadius, boolean young, boolean droop) {
         super(radius, offset);
         this.bareHeight = bareHeight;
         this.maxRadius = maxRadius;
         this.young = young;
+        this.droop = droop;
     }
 
     @Override
@@ -42,10 +45,10 @@ public class FirFoliagePlacer extends FoliagePlacer {
     protected void createFoliage(LevelSimulatedReader level, FoliageSetter setter, RandomSource random, TreeConfiguration config, int maxFreeTreeHeight, FoliageAttachment attachment, int foliageHeight, int radius, int offset) {
         BlockPos top = attachment.pos();
         if (attachment.radiusOffset() == FirTrunkPlacer.SPIRE) {
-            placeLayer(level, setter, random, config, top, 1, 0);
-            placeLayer(level, setter, random, config, top, 0, 0);
-            placeLayer(level, setter, random, config, top, -1, 1);
-            placeLayer(level, setter, random, config, top, -2, 1);
+            placeLayer(level, setter, random, config, top, 1, 0, false, false);
+            placeLayer(level, setter, random, config, top, 0, 0, false, false);
+            placeLayer(level, setter, random, config, top, -1, 1, false, false);
+            placeLayer(level, setter, random, config, top, -2, 1, false, false);
             return;
         }
         if (attachment.radiusOffset() == FirTrunkPlacer.BRANCH_TIP) {
@@ -58,11 +61,12 @@ public class FirFoliagePlacer extends FoliagePlacer {
             placeYoung(level, setter, random, config, top, foliageHeight);
             return;
         }
+        boolean thick = attachment.doubleTrunk();
         int radius2 = shape.radius(maxRadius, 2, 6);
         int trunkHeight = foliageHeight + bare;
-        placeLayer(level, setter, random, config, top, 2, 0);
-        placeLayer(level, setter, random, config, top, 1, 0);
-        placeLayer(level, setter, random, config, top, 0, 1);
+        placeLayer(level, setter, random, config, top, 2, 0, thick, false);
+        placeLayer(level, setter, random, config, top, 1, 0, thick, false);
+        placeLayer(level, setter, random, config, top, 0, 1, thick, false);
         int tiers = FirTrunkPlacer.tierCount(trunkHeight, bare);
         for (int tier = 0; tier < tiers; tier++) {
             int widest = FirTrunkPlacer.widestRadius(shape, tier, tiers, radius2);
@@ -72,7 +76,7 @@ public class FirFoliagePlacer extends FoliagePlacer {
                 if (trunkHeight + y < bare) {
                     continue;
                 }
-                placeLayer(level, setter, random, config, top, y, Math.max(1, widest - layer));
+                placeLayer(level, setter, random, config, top, y, Math.max(1, widest - layer), thick, droop && layer == 0 && widest >= 3);
             }
         }
     }
@@ -160,12 +164,13 @@ public class FirFoliagePlacer extends FoliagePlacer {
         }
     }
 
-    private void placeLayer(LevelSimulatedReader level, FoliageSetter setter, RandomSource random, TreeConfiguration config, BlockPos top, int y, int layerRadius) {
+    private void placeLayer(LevelSimulatedReader level, FoliageSetter setter, RandomSource random, TreeConfiguration config, BlockPos top, int y, int layerRadius, boolean thick, boolean hanging) {
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
-        for (int dx = -layerRadius; dx <= layerRadius; dx++) {
-            for (int dz = -layerRadius; dz <= layerRadius; dz++) {
-                int ax = Math.abs(dx);
-                int az = Math.abs(dz);
+        int extra = thick ? 1 : 0;
+        for (int dx = -layerRadius; dx <= layerRadius + extra; dx++) {
+            for (int dz = -layerRadius; dz <= layerRadius + extra; dz++) {
+                int ax = thick ? Math.min(Math.abs(dx), Math.abs(dx - 1)) : Math.abs(dx);
+                int az = thick ? Math.min(Math.abs(dz), Math.abs(dz - 1)) : Math.abs(dz);
                 boolean inside = layerRadius <= 1 ? ax + az <= layerRadius : ax * ax + az * az <= layerRadius * layerRadius + 1;
                 if (!inside) {
                     continue;
@@ -173,8 +178,16 @@ public class FirFoliagePlacer extends FoliagePlacer {
                 if (layerRadius >= 2 && ax * ax + az * az >= (layerRadius - 1) * (layerRadius - 1) + 1 && random.nextInt(6) == 0) {
                     continue;
                 }
-                pos.setWithOffset(top, dx, y, dz);
+                int drop = 0;
+                if (hanging && ax * ax + az * az > (layerRadius - 1) * (layerRadius - 1)) {
+                    drop = 1;
+                }
+                pos.setWithOffset(top, dx, y - drop, dz);
                 tryPlaceLeaf(level, setter, random, config, pos);
+                if (hanging && drop == 1 && (ax == 0 || az == 0) && random.nextBoolean()) {
+                    pos.setWithOffset(top, dx, y - 2, dz);
+                    tryPlaceLeaf(level, setter, random, config, pos);
+                }
             }
         }
     }

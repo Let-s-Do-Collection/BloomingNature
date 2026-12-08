@@ -29,8 +29,10 @@ public final class BloomingNatureNeoForgeConfig {
     private static final ModConfigSpec.BooleanValue ENABLE_FALLING_LEAVES;
     private static final ModConfigSpec.IntValue FALLING_LEAVES_DENSITY;
     private static final ModConfigSpec.BooleanValue ENABLE_BIOME_COLORS;
+    private static final ModConfigSpec.BooleanValue ENABLE_WATER_COLORS;
     private static final Map<String, ModConfigSpec.BooleanValue> FOG_BIOMES = new LinkedHashMap<>();
     private static final Map<String, ModConfigSpec.BooleanValue> BIOMES = new LinkedHashMap<>();
+    private static final Map<String, ModConfigSpec.BooleanValue> SURFACES = new LinkedHashMap<>();
 
     public static boolean enableGardener = true;
     public static boolean gardenerBringsCamel = true;
@@ -52,6 +54,7 @@ public final class BloomingNatureNeoForgeConfig {
     public static boolean enableFallingLeaves = true;
     public static int fallingLeavesDensity = 100;
     public static boolean enableBiomeColors = true;
+    public static boolean enableWaterColors = true;
     public static final Map<String, Boolean> fogBiomes = new HashMap<>();
 
     static {
@@ -99,18 +102,19 @@ public final class BloomingNatureNeoForgeConfig {
         builder.pop();
 
         builder.comment("Fine-tuning of the effects.").push("Effects");
-        builder.push("Completionist Banner Effect");
+        builder.comment("Luck for players near a placed Completionist Banner.").push("Completionist Banner Effect");
         BANNER_GIVE_EFFECT = builder.comment("Players near a placed Completionist Banner get Luck.").define("bannerGiveEffect", true);
         BANNER_EFFECT_RADIUS = builder.comment("Radius in blocks of the Completionist Banner effect.").defineInRange("bannerEffectRadius", 8, 1, 32);
         BANNER_EFFECT_AMPLIFIER = builder.comment("Level of the Luck effect. 0 = Luck I.").defineInRange("bannerEffectAmplifier", 1, 0, 4);
         builder.pop();
         builder.pop();
 
-        builder.comment("Fireflies, falling leaves and biome colors.").push("Misc");
+        builder.comment("Fireflies, falling leaves, biome and water colors.").push("Misc");
         ENABLE_FIREFLIES = builder.comment("Fireflies appear at night around lanterns, Wild Vines, Cattail, Reed and Flowering Lily Pads.").define("enableFireflies", true);
         ENABLE_FALLING_LEAVES = builder.comment("Leaves drift down from the trees.").define("enableFallingLeaves", true);
         FALLING_LEAVES_DENSITY = builder.comment("How many leaves fall, in percent.").defineInRange("fallingLeavesDensity", 100, 10, 300);
         ENABLE_BIOME_COLORS = builder.comment("Blooming Nature tints grass and foliage in vanilla biomes. Turn it off to use the colormap of your resource pack.").define("enableBiomeColors", true);
+        ENABLE_WATER_COLORS = builder.comment("Blooming Nature tints the water in vanilla biomes like Jungle and Taiga. Turn it off to keep the vanilla water color.").define("enableWaterColors", true);
         builder.pop();
         COMMON = builder.build();
 
@@ -133,6 +137,36 @@ public final class BloomingNatureNeoForgeConfig {
         BIOMES.put("fen", startup.comment("Generates the Fen biome in new chunks. Needs a game restart.").define("fen", true));
         BIOMES.put("highland_woods", startup.comment("Generates the Highland Woods biome in new chunks. Needs a game restart.").define("highlandWoods", true));
         startup.pop();
+        startup.comment("Ground blocks, slopes and cliffs Blooming Nature paints onto biomes. Turn a biome off to keep its vanilla or datapack surface. Changes need a game restart and only affect new chunks.").push("Surface");
+        SURFACES.put("minecraft:plains", startup.comment("Blooming Nature reworks the ground of the Plains with its own soil, slopes and cliffs in new chunks. Needs a game restart.").define("surfacePlains", true));
+        SURFACES.put("minecraft:sunflower_plains", startup.comment("Blooming Nature reworks the ground of the Sunflower Plains with its own soil, slopes and cliffs in new chunks. Needs a game restart.").define("surfaceSunflowerPlains", true));
+        SURFACES.put("minecraft:forest", startup.comment("Blooming Nature reworks the ground of the Forest with its own soil, slopes and cliffs in new chunks. Needs a game restart.").define("surfaceForest", true));
+        SURFACES.put("minecraft:birch_forest", startup.comment("Blooming Nature reworks the ground of the Birch Forest with its own soil, slopes and cliffs in new chunks. Needs a game restart.").define("surfaceBirchForest", true));
+        SURFACES.put("minecraft:old_growth_birch_forest", startup.comment("Blooming Nature reworks the ground of the Old Growth Birch Forest with its own soil, slopes and cliffs in new chunks. Needs a game restart.").define("surfaceOldGrowthBirchForest", true));
+        SURFACES.put("minecraft:dark_forest", startup.comment("Blooming Nature reworks the ground of the Dark Forest with its own soil, slopes and cliffs in new chunks. Needs a game restart.").define("surfaceDarkForest", true));
+        SURFACES.put("minecraft:river", startup.comment("Blooming Nature reworks the ground of the River with its own soil, slopes and cliffs in new chunks. Needs a game restart.").define("surfaceRiver", true));
+        SURFACES.put("minecraft:stony_shore", startup.comment("Blooming Nature reworks the ground of the Stony Shore with its own soil, slopes and cliffs in new chunks. Needs a game restart.").define("surfaceStonyShore", true));
+        SURFACES.put("minecraft:taiga", startup.comment("Blooming Nature reworks the ground of the Taiga with its own soil, slopes and cliffs in new chunks. Needs a game restart.").define("surfaceTaiga", true));
+        SURFACES.put("minecraft:old_growth_spruce_taiga", startup.comment("Blooming Nature reworks the ground of the Old Growth Spruce Taiga with its own soil, slopes and cliffs in new chunks. Needs a game restart.").define("surfaceOldGrowthSpruceTaiga", true));
+        SURFACES.put("minecraft:old_growth_pine_taiga", startup.comment("Blooming Nature reworks the ground of the Old Growth Pine Taiga with its own soil, slopes and cliffs in new chunks. Needs a game restart.").define("surfaceOldGrowthPineTaiga", true));
+        SURFACES.put("minecraft:desert", startup.comment("Blooming Nature reworks the ground of the Desert with its own soil, slopes and cliffs in new chunks. Needs a game restart.").define("surfaceDesert", true));
+        SURFACES.put("minecraft:jungle", startup.comment("Blooming Nature reworks the ground of the Jungle with its own soil, slopes and cliffs in new chunks. Needs a game restart.").define("surfaceJungle", true));
+        SURFACES.put("minecraft:sparse_jungle", startup.comment("Blooming Nature reworks the ground of the Sparse Jungle with its own soil, slopes and cliffs in new chunks. Needs a game restart.").define("surfaceSparseJungle", true));
+        SURFACES.put("minecraft:swamp", startup.comment("Blooming Nature reworks the ground of the Swamp with its own soil, slopes and cliffs in new chunks. Needs a game restart.").define("surfaceSwamp", true));
+        SURFACES.put("bloomingnature:aspen_forest", startup.comment("Blooming Nature reworks the ground of the Aspen Forest with its own soil, slopes and cliffs in new chunks. Needs a game restart.").define("surfaceAspenForest", true));
+        SURFACES.put("bloomingnature:larch_forest", startup.comment("Blooming Nature reworks the ground of the Larch Forest with its own soil, slopes and cliffs in new chunks. Needs a game restart.").define("surfaceLarchForest", true));
+        SURFACES.put("bloomingnature:highland_woods", startup.comment("Blooming Nature reworks the ground of the Highland Woods with its own soil, slopes and cliffs in new chunks. Needs a game restart.").define("surfaceHighlandWoods", true));
+        SURFACES.put("bloomingnature:cold_grassland", startup.comment("Blooming Nature reworks the ground of the Cold Grassland with its own soil, slopes and cliffs in new chunks. Needs a game restart.").define("surfaceColdGrassland", true));
+        SURFACES.put("bloomingnature:cold_river", startup.comment("Blooming Nature reworks the ground of the Cold River with its own soil, slopes and cliffs in new chunks. Needs a game restart.").define("surfaceColdRiver", true));
+        SURFACES.put("bloomingnature:fen", startup.comment("Blooming Nature reworks the ground of the Fen with its own soil, slopes and cliffs in new chunks. Needs a game restart.").define("surfaceFen", true));
+        SURFACES.put("bloomingnature:cypress_fields", startup.comment("Blooming Nature reworks the ground of the Cypress Fields with its own soil, slopes and cliffs in new chunks. Needs a game restart.").define("surfaceCypressFields", true));
+        SURFACES.put("bloomingnature:brushland", startup.comment("Blooming Nature reworks the ground of the Brushlands with its own soil, slopes and cliffs in new chunks. Needs a game restart.").define("surfaceBrushland", true));
+        SURFACES.put("bloomingnature:baobab_savanna", startup.comment("Blooming Nature reworks the ground of the Baobab Savanna with its own soil, slopes and cliffs in new chunks. Needs a game restart.").define("surfaceBaobabSavanna", true));
+        SURFACES.put("bloomingnature:desert_oasis", startup.comment("Blooming Nature reworks the ground of the Desert Oasis with its own soil, slopes and cliffs in new chunks. Needs a game restart.").define("surfaceDesertOasis", true));
+        SURFACES.put("bloomingnature:desert_river", startup.comment("Blooming Nature reworks the ground of the Desert River with its own soil, slopes and cliffs in new chunks. Needs a game restart.").define("surfaceDesertRiver", true));
+        SURFACES.put("bloomingnature:jungle_river", startup.comment("Blooming Nature reworks the ground of the Jungle River with its own soil, slopes and cliffs in new chunks. Needs a game restart.").define("surfaceJungleRiver", true));
+        SURFACES.put("bloomingnature:marshland", startup.comment("Blooming Nature reworks the ground of the Marshland with its own soil, slopes and cliffs in new chunks. Needs a game restart.").define("surfaceMarshland", true));
+        startup.pop();
         STARTUP = startup.build();
     }
 
@@ -141,6 +175,11 @@ public final class BloomingNatureNeoForgeConfig {
 
     public static boolean isBiomeEnabled(String biome) {
         ModConfigSpec.BooleanValue value = BIOMES.get(biome);
+        return value == null || !STARTUP.isLoaded() || value.get();
+    }
+
+    public static boolean hasCustomSurface(String biome) {
+        ModConfigSpec.BooleanValue value = SURFACES.get(biome);
         return value == null || !STARTUP.isLoaded() || value.get();
     }
 
@@ -165,6 +204,7 @@ public final class BloomingNatureNeoForgeConfig {
         enableFallingLeaves = ENABLE_FALLING_LEAVES.get();
         fallingLeavesDensity = FALLING_LEAVES_DENSITY.get();
         enableBiomeColors = ENABLE_BIOME_COLORS.get();
+        enableWaterColors = ENABLE_WATER_COLORS.get();
         FOG_BIOMES.forEach((biome, value) -> fogBiomes.put(biome, value.get()));
     }
 }

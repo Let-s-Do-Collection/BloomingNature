@@ -3,13 +3,14 @@ package net.satisfy.bloomingnature.core.world.biome.temperate.surface;
 import net.satisfy.bloomingnature.core.world.biome.CliffFace;
 import net.satisfy.bloomingnature.core.world.biome.SupportedColumn;
 import net.satisfy.bloomingnature.core.world.biome.SurfaceNoise;
+import net.satisfy.bloomingnature.core.world.biome.SurfaceSlope;
 import com.terraformersmc.biolith.api.surface.BiolithSurfaceBuilder;
-import com.terraformersmc.biolith.api.surface.SurfaceGeneration;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeManager;
 import net.minecraft.world.level.biome.Biomes;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.BlockColumn;
@@ -17,10 +18,17 @@ import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.satisfy.bloomingnature.BloomingNature;
 import net.satisfy.bloomingnature.core.registry.ObjectRegistry;
+import net.satisfy.bloomingnature.core.world.biome.BiomeSurfaces;
 import net.satisfy.bloomingnature.core.world.biome.BloomingNatureBiomeKeys;
 
 public final class TemperateSurfaceBuilder extends BiolithSurfaceBuilder {
     public enum Profile {RIVER, FOREST, PLAINS, BIRCH_FOREST, OLD_GROWTH_BIRCH_FOREST, STONY_SHORE, DARK_FOREST}
+
+    private static final SurfaceSlope.Cover FOREST_SLOPE = SurfaceSlope.Cover.of(0.4f, new Block[]{Blocks.COARSE_DIRT, Blocks.COARSE_DIRT, Blocks.ROOTED_DIRT, Blocks.PODZOL}, new Block[]{Blocks.COARSE_DIRT, Blocks.COARSE_DIRT, Blocks.GRAVEL, Blocks.ROOTED_DIRT});
+    private static final SurfaceSlope.Cover BIRCH_FOREST_SLOPE = SurfaceSlope.Cover.of(0.4f, new Block[]{Blocks.COARSE_DIRT, Blocks.COARSE_DIRT, Blocks.ROOTED_DIRT}, new Block[]{Blocks.COARSE_DIRT, Blocks.GRAVEL, Blocks.ROOTED_DIRT});
+    private static final SurfaceSlope.Cover OLD_GROWTH_BIRCH_FOREST_SLOPE = SurfaceSlope.Cover.of(0.35f, new Block[]{Blocks.COARSE_DIRT, Blocks.COARSE_DIRT, Blocks.COARSE_DIRT, Blocks.ROOTED_DIRT, Blocks.ROOTED_DIRT, Blocks.PACKED_MUD}, new Block[]{Blocks.COARSE_DIRT, Blocks.COARSE_DIRT, Blocks.PACKED_MUD, Blocks.GRAVEL, Blocks.ROOTED_DIRT});
+    private static final SurfaceSlope.Cover DARK_FOREST_SLOPE = SurfaceSlope.Cover.of(0.4f, new Block[]{Blocks.PODZOL, Blocks.COARSE_DIRT, Blocks.PODZOL, Blocks.ROOTED_DIRT}, new Block[]{Blocks.COARSE_DIRT, Blocks.PODZOL, Blocks.GRAVEL, Blocks.ROOTED_DIRT});
+    private static final SurfaceSlope.Cover PLAINS_SLOPE = SurfaceSlope.Cover.of(0.5f, new Block[]{Blocks.COARSE_DIRT, Blocks.COARSE_DIRT, Blocks.ROOTED_DIRT}, new Block[]{Blocks.COARSE_DIRT, Blocks.GRAVEL, Blocks.COARSE_DIRT});
 
     private final Profile profile;
 
@@ -56,6 +64,7 @@ public final class TemperateSurfaceBuilder extends BiolithSurfaceBuilder {
         int heightWest = chunk.getHeight(Heightmap.Types.WORLD_SURFACE_WG, westX, localZ);
         int heightEast = chunk.getHeight(Heightmap.Types.WORLD_SURFACE_WG, eastX, localZ);
         int slope = Math.max(Math.max(Math.abs(topY - heightNorth), Math.abs(topY - heightSouth)), Math.max(Math.abs(topY - heightWest), Math.abs(topY - heightEast)));
+        int rise = SurfaceSlope.rise(chunk, localX, localZ);
 
         if (profile == Profile.FOREST) {
             for (int d = 0; d <= 4 && topY - d >= 0; d++) {
@@ -71,12 +80,11 @@ public final class TemperateSurfaceBuilder extends BiolithSurfaceBuilder {
                 BlockState state = column.getBlock(y);
 
                 if (slope >= 3 && state.is(Blocks.STONE)) {
-                    int r = mixIndex(x, y, z);
-                    if (r < 40) column.setBlock(y, Blocks.STONE.defaultBlockState());
-                    else if (r < 70) column.setBlock(y, Blocks.COBBLESTONE.defaultBlockState());
-                    else column.setBlock(y, Blocks.MOSSY_COBBLESTONE.defaultBlockState());
+                    column.setBlock(y, smoothNoise(x + 211, z - 97, 0.09f) > 0.68f ? Blocks.MOSSY_COBBLESTONE.defaultBlockState() : Blocks.STONE.defaultBlockState());
                     continue;
                 }
+
+                if (SurfaceSlope.paint(column, x, y, z, rise, FOREST_SLOPE)) continue;
 
                 if (soilNoise > 0.9f) {
                     column.setBlock(y, Blocks.MOSS_BLOCK.defaultBlockState());
@@ -106,24 +114,19 @@ public final class TemperateSurfaceBuilder extends BiolithSurfaceBuilder {
                 if (column.getBlock(topY - d).getFluidState().is(FluidTags.WATER)) return;
             }
 
-            float soilNoise = smoothNoise(x, z, 0.08f);
-            float lightSoilNoise = smoothNoise(x + 31, z - 17, 0.11f);
+            float soilNoise = smoothNoise(x, z, 0.04f);
+            float lightSoilNoise = smoothNoise(x + 31, z - 17, 0.05f);
 
             for (int y = 0; y <= topY; y++) {
                 if (y != topY) continue;
                 BlockState state = column.getBlock(y);
 
                 if (slope >= 3 && state.is(Blocks.STONE)) {
-                    int r = mixIndex(x, y, z);
-                    if (r < 40) {
-                        column.setBlock(y, Blocks.STONE.defaultBlockState());
-                    } else if (r < 75) {
-                        column.setBlock(y, Blocks.COBBLESTONE.defaultBlockState());
-                    } else {
-                        column.setBlock(y, Blocks.MOSSY_COBBLESTONE.defaultBlockState());
-                    }
+                    column.setBlock(y, smoothNoise(x + 211, z - 97, 0.09f) > 0.68f ? Blocks.MOSSY_COBBLESTONE.defaultBlockState() : Blocks.STONE.defaultBlockState());
                     continue;
                 }
+
+                if (SurfaceSlope.paint(column, x, y, z, rise, BIRCH_FOREST_SLOPE)) continue;
 
                 if (soilNoise > 0.82f) {
                     column.setBlock(y, Blocks.COARSE_DIRT.defaultBlockState());
@@ -162,10 +165,7 @@ public final class TemperateSurfaceBuilder extends BiolithSurfaceBuilder {
             for (int y = 0; y <= topY; y++) {
                 if (y != topY) continue;
 
-                if (slope >= 3) {
-                    column.setBlock(y, Blocks.GRASS_BLOCK.defaultBlockState());
-                    continue;
-                }
+                if (SurfaceSlope.paint(column, x, y, z, rise, OLD_GROWTH_BIRCH_FOREST_SLOPE)) continue;
 
                 boolean inPatch = (longBand && enabled && packedMudNoise + patchAmplify * 0.5f > 0.64f) || packedMudNoise > 0.88f;
 
@@ -376,8 +376,8 @@ public final class TemperateSurfaceBuilder extends BiolithSurfaceBuilder {
             float mudShapeB = smoothNoise(x - 47, z + 21, 0.055f);
             boolean mudEnabled = mudGate > 0.82f && (mudShapeA + mudShapeB) * 0.5f > 0.58f;
 
-            float podzolNoise = smoothNoise(x + 33, z - 11, 0.090f);
-            float darkSoilNoise = smoothNoise(x - 19, z + 27, 0.120f);
+            float podzolNoise = smoothNoise(x + 33, z - 11, 0.045f);
+            float darkSoilNoise = smoothNoise(x - 19, z + 27, 0.060f);
             float mycelNoise = smoothNoise(x + 61, z + 5, 0.045f);
 
             for (int y = 0; y <= topY; y++) {
@@ -385,12 +385,11 @@ public final class TemperateSurfaceBuilder extends BiolithSurfaceBuilder {
                 BlockState state = column.getBlock(y);
 
                 if (slope >= 3 && state.is(Blocks.STONE)) {
-                    int r = mixIndex(x, y, z);
-                    if (r < 30) column.setBlock(y, Blocks.MOSSY_COBBLESTONE.defaultBlockState());
-                    else if (r < 70) column.setBlock(y, Blocks.COBBLESTONE.defaultBlockState());
-                    else column.setBlock(y, Blocks.STONE.defaultBlockState());
+                    column.setBlock(y, smoothNoise(x + 211, z - 97, 0.09f) > 0.68f ? Blocks.MOSSY_COBBLESTONE.defaultBlockState() : Blocks.STONE.defaultBlockState());
                     continue;
                 }
+
+                if (SurfaceSlope.paint(column, x, y, z, rise, DARK_FOREST_SLOPE)) continue;
 
                 if (mudEnabled) {
                     column.setBlock(y, Blocks.MUD.defaultBlockState());
@@ -440,20 +439,17 @@ public final class TemperateSurfaceBuilder extends BiolithSurfaceBuilder {
             }
 
             float mask = smoothNoise(x - 113, z + 271, 0.02f);
-            float n1 = smoothNoise(x, z, 0.08f);
+            float n1 = smoothNoise(x, z, 0.04f);
             float warpA = smoothNoise(x - 113, z + 271, 0.03f) * 6.0f;
             float warpB = smoothNoise(x + 47, z - 31, 0.07f) * 2.5f;
             float patchNoise = smoothNoise(x + (int) warpA, z + (int) warpB, 0.028f);
-            float detailNoise = smoothNoise(x, z, 0.085f);
+            float detailNoise = smoothNoise(x, z, 0.045f);
             boolean inPatch = patchNoise > 0.74f && detailNoise > 0.45f;
 
             for (int y = 0; y <= topY; y++) {
                 if (y != topY) continue;
 
-                if (slope >= 3) {
-                    column.setBlock(y, Blocks.GRASS_BLOCK.defaultBlockState());
-                    continue;
-                }
+                if (SurfaceSlope.paint(column, x, y, z, rise, PLAINS_SLOPE)) continue;
 
                 if (inPatch) {
                     int mix = mixIndex(x, y, z);
@@ -514,41 +510,14 @@ public final class TemperateSurfaceBuilder extends BiolithSurfaceBuilder {
     }
 
     public static void registerSurfaceRules() {
-        SurfaceGeneration.addSurfaceBuilder(
-                BloomingNature.identifier("river"),
-                new TemperateSurfaceBuilder(Profile.RIVER).setBiomeKey(Biomes.RIVER)
-        );
-        SurfaceGeneration.addSurfaceBuilder(
-                BloomingNature.identifier("forest"),
-                new TemperateSurfaceBuilder(Profile.FOREST).setBiomeKey(Biomes.FOREST)
-        );
-        SurfaceGeneration.addSurfaceBuilder(
-                BloomingNature.identifier("plains"),
-                new TemperateSurfaceBuilder(Profile.PLAINS).setBiomeKey(Biomes.PLAINS)
-        );
-        SurfaceGeneration.addSurfaceBuilder(
-                BloomingNature.identifier("sunflower_plains"),
-                new TemperateSurfaceBuilder(Profile.PLAINS).setBiomeKey(Biomes.SUNFLOWER_PLAINS)
-        );
-        SurfaceGeneration.addSurfaceBuilder(
-                BloomingNature.identifier("birch_forest"),
-                new TemperateSurfaceBuilder(Profile.BIRCH_FOREST).setBiomeKey(Biomes.BIRCH_FOREST)
-        );
-        SurfaceGeneration.addSurfaceBuilder(
-                BloomingNature.identifier("old_growth_birch_forest"),
-                new TemperateSurfaceBuilder(Profile.OLD_GROWTH_BIRCH_FOREST).setBiomeKey(Biomes.OLD_GROWTH_BIRCH_FOREST)
-        );
-        SurfaceGeneration.addSurfaceBuilder(
-                BloomingNature.identifier("stony_shore"),
-                new TemperateSurfaceBuilder(Profile.STONY_SHORE).setBiomeKey(Biomes.STONY_SHORE)
-        );
-        SurfaceGeneration.addSurfaceBuilder(
-                BloomingNature.identifier("dark_forest"),
-                new TemperateSurfaceBuilder(Profile.DARK_FOREST).setBiomeKey(Biomes.DARK_FOREST)
-        );
-        SurfaceGeneration.addSurfaceBuilder(
-                BloomingNature.identifier("aspen_forest"),
-                new TemperateSurfaceBuilder(Profile.OLD_GROWTH_BIRCH_FOREST).setBiomeKey(BloomingNatureBiomeKeys.ASPEN_FOREST)
-        );
+        BiomeSurfaces.add("river", Biomes.RIVER, new TemperateSurfaceBuilder(Profile.RIVER));
+        BiomeSurfaces.add("forest", Biomes.FOREST, new TemperateSurfaceBuilder(Profile.FOREST));
+        BiomeSurfaces.add("plains", Biomes.PLAINS, new TemperateSurfaceBuilder(Profile.PLAINS));
+        BiomeSurfaces.add("sunflower_plains", Biomes.SUNFLOWER_PLAINS, new TemperateSurfaceBuilder(Profile.PLAINS));
+        BiomeSurfaces.add("birch_forest", Biomes.BIRCH_FOREST, new TemperateSurfaceBuilder(Profile.BIRCH_FOREST));
+        BiomeSurfaces.add("old_growth_birch_forest", Biomes.OLD_GROWTH_BIRCH_FOREST, new TemperateSurfaceBuilder(Profile.OLD_GROWTH_BIRCH_FOREST));
+        BiomeSurfaces.add("stony_shore", Biomes.STONY_SHORE, new TemperateSurfaceBuilder(Profile.STONY_SHORE));
+        BiomeSurfaces.add("dark_forest", Biomes.DARK_FOREST, new TemperateSurfaceBuilder(Profile.DARK_FOREST));
+        BiomeSurfaces.add("aspen_forest", BloomingNatureBiomeKeys.ASPEN_FOREST, new TemperateSurfaceBuilder(Profile.OLD_GROWTH_BIRCH_FOREST));
     }
 }

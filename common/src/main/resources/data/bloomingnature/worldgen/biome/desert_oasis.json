@@ -94,16 +94,10 @@
     ]
   },
   "features": [
-    [
-      "bloomingnature:oasis_pond",
-      "bloomingnature:grass/oasis_dry_grass_patch_placed",
-      "bloomingnature:vegetation/dry_bush_patch_placed",
-      "bloomingnature:oasis_pampas_grass",
-      "bloomingnature:trees/oasis_trees_checked"
-    ],
     [],
     [
-      "minecraft:lake_lava_underground"
+      "minecraft:lake_lava_underground",
+      "bloomingnature:oasis_pond"
     ],
     [
       "minecraft:amethyst_geode"
@@ -112,6 +106,7 @@
       "minecraft:monster_room",
       "minecraft:monster_room_deep"
     ],
+    [],
     [],
     [
       "minecraft:ore_dirt",
@@ -151,7 +146,11 @@
       "minecraft:spring_water"
     ],
     [
-      "minecraft:glow_lichen"
+      "minecraft:glow_lichen",
+      "bloomingnature:trees/oasis_trees_checked",
+      "bloomingnature:grass/oasis_dry_grass_patch_placed",
+      "bloomingnature:vegetation/dry_bush_patch_placed",
+      "bloomingnature:oasis_pampas_grass"
     ],
     [
       "minecraft:freeze_top_layer"

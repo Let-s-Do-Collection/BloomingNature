@@ -26,16 +26,13 @@
     "water_fog_color": 329011
   },
   "features": [
-    [
-      "bloomingnature:arid/sand_pile_placed",
-      "bloomingnature:vegetation/river_seagrass_placed",
-      "bloomingnature:grass/dry_grass_patch_placed"
-    ],
+    [],
     [
       "minecraft:lake_lava_underground"
     ],
     [
-      "minecraft:amethyst_geode"
+      "minecraft:amethyst_geode",
+      "bloomingnature:arid/sand_pile_placed"
     ],
     [
       "minecraft:fossil_upper",
@@ -92,7 +89,9 @@
       "minecraft:red_mushroom_normal",
       "minecraft:patch_sugar_cane_desert",
       "minecraft:patch_pumpkin",
-      "minecraft:patch_cactus_desert"
+      "minecraft:patch_cactus_desert",
+      "bloomingnature:vegetation/river_seagrass_placed",
+      "bloomingnature:grass/dry_grass_patch_placed"
     ],
     [
       "minecraft:freeze_top_layer"

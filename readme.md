@@ -18,28 +18,49 @@
 
 <br>
 
-BloomingNature reshapes nearly every Vanilla biome with new tree forms, fresh vegetation, subtle terrain changes and atmospheric detail. The goal is simple: make the world feel denser, wilder and more alive.
+Blooming Nature reshapes nearly every vanilla biome with new tree shapes, fresh vegetation and subtle terrain changes. Mist settles in the hollows at dawn, leaves drift from the trees and fireflies light up the night.
 
 <br>
 
-Not louder. Not bigger. Just blooming.
+Same world, more growing in it.
 
 <br>
 
-## A Living Overhaul
+Blooming Nature keeps vanilla biome placement and the overall world structure and replaces or refines the vanilla features inside them.
 
 <br>
 
-- Overhauls nearly all biomes
-- Introduces 10 new smaller biomes designed as natural transitions between existing regions  
-- Adds larger new forests such as Aspen and Larch Forests  
-- Expands vegetation with 26 new flower species, new Grass Variants and much more 
-- Introduces new stone types including Laterite, Travertine, Marlstone and more  
-- Adds Mushroom Bricks, Quicksand, Marsh Blocks, Forest Moss and many additional ambient and decorative blocks  
+## Forests & Fields
 
 <br>
 
-BloomingNature refines and replaces vanilla features while preserving biome placement and overall world structure.
+- Overhauls nearly all vanilla biomes  
+- 16 new biomes, from small transitions like Forest Edge and Fen to larger forests like Aspen and Larch Forest  
+- 10 new wood types: Aspen, Baobab, Chestnut, Cypress, Ebony, Fan Palm, Fir, Larch, Swamp Cypress and Swamp Oak  
+- 26 new flowers, new grass variants and desert cacti  
+
+<br>
+
+## Stone & Soil
+
+<br>
+
+- New stone types: Laterit, Travertin, Marlstone and Slate, each with bricks, slabs, stairs and walls  
+- Mushroom Bricks, Forest Moss, Quicksand and Marsh Blocks  
+
+<br>
+
+## Weather & Wildlife
+
+<br>
+
+- Morning mist, rain mist and mist in hollows  
+- Falling leaves and fireflies  
+- A Wandering Gardener who visits now and then  
+
+<br>
+
+Mist, falling leaves, fireflies and the Gardener can each be turned off in the config.
 
 <br>
 
@@ -47,7 +68,7 @@ BloomingNature refines and replaces vanilla features while preserving biome plac
 
 <br>
 
-BloomingNature integrates seamlessly with major world generation overhauls.
+Blooming Nature works alongside these world generation mods.
 
 <br>
 
@@ -78,7 +99,19 @@ BloomingNature integrates seamlessly with major world generation overhauls.
 <br>
 
 <p align="center">
-  <em>BloomingNature is not intended to be realistic or adhere to real-world biome accuracy. It embraces artistic freedom while drawing inspiration from nature.</em>
+  <em>Blooming Nature is not intended to be realistic or adhere to real-world biome accuracy. It embraces artistic freedom while drawing inspiration from nature.</em>
+</p>
+
+<br>
+
+<p align="center">
+  <em>Requires [Let's Do] Foundation</em>
+</p>
+
+<br>
+
+<p align="center">
+  <em>Dedicated to MissLilitu</em>
 </p>
 
 <br>
@@ -109,6 +142,6 @@ BloomingNature integrates seamlessly with major world generation overhauls.
 
 <p align="center">
   <a href="https://github.com/Let-s-Do-Collection/Let-s-Do-Collection">GitHub</a> •
-  <a href="https://discord.gg/xa8DCaYFyq">Discord</a> •
+  <a href="https://discord.gg/Jb2bgpYr">Discord</a> •
   <a href="https://www.patreon.com/c/u78595058">Patreon</a>
 </p>

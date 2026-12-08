@@ -1,7 +1,24 @@
 {
   "type": "minecraft:tree",
   "config": {
-    "decorators": [],
+    "decorators": [
+      {
+        "type": "bloomingnature:cover_logs",
+        "block_provider": {
+          "type": "minecraft:simple_state_provider",
+          "state": {
+            "Name": "minecraft:spruce_leaves",
+            "Properties": {
+              "distance": "7",
+              "persistent": "false",
+              "waterlogged": "false"
+            }
+          }
+        },
+        "from_height": 0.5,
+        "branches_only": true
+      }
+    ],
     "dirt_provider": {
       "type": "minecraft:simple_state_provider",
       "state": {
@@ -9,10 +26,12 @@
       }
     },
     "trunk_placer": {
-      "type": "minecraft:straight_trunk_placer",
-      "base_height": 9,
+      "type": "bloomingnature:pine_trunk_placer",
+      "base_height": 16,
       "height_rand_a": 4,
-      "height_rand_b": 5
+      "height_rand_b": 0,
+      "crown_start": 0.6,
+      "max_branch_length": 3
     },
     "trunk_provider": {
       "type": "minecraft:simple_state_provider",
@@ -24,14 +43,10 @@
       }
     },
     "foliage_placer": {
-      "type": "minecraft:mega_pine_foliage_placer",
-      "crown_height": {
-        "type": "minecraft:uniform",
-        "min_inclusive": 12,
-        "max_inclusive": 22
-      },
-      "offset": 1,
-      "radius": 1
+      "type": "bloomingnature:pine_foliage_placer",
+      "radius": 2,
+      "offset": 0,
+      "crown_start": 0.6
     },
     "foliage_provider": {
       "type": "minecraft:simple_state_provider",

@@ -16,15 +16,18 @@ import org.jetbrains.annotations.NotNull;
 public final class CoverLogsDecorator extends TreeDecorator {
     public static final MapCodec<CoverLogsDecorator> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
             BlockStateProvider.CODEC.fieldOf("block_provider").forGetter(d -> d.provider),
-            Codec.floatRange(0.0F, 1.0F).fieldOf("from_height").forGetter(d -> d.fromHeight)
+            Codec.floatRange(0.0F, 1.0F).fieldOf("from_height").forGetter(d -> d.fromHeight),
+            Codec.BOOL.fieldOf("branches_only").orElse(false).forGetter(d -> d.branchesOnly)
     ).apply(i, CoverLogsDecorator::new));
 
     private final BlockStateProvider provider;
     private final float fromHeight;
+    private final boolean branchesOnly;
 
-    public CoverLogsDecorator(BlockStateProvider provider, float fromHeight) {
+    public CoverLogsDecorator(BlockStateProvider provider, float fromHeight, boolean branchesOnly) {
         this.provider = provider;
         this.fromHeight = fromHeight;
+        this.branchesOnly = branchesOnly;
     }
 
     @Override
@@ -45,6 +48,10 @@ public final class CoverLogsDecorator extends TreeDecorator {
         }
         int startY = minY + Math.round((maxY - minY) * fromHeight);
         for (BlockPos log : context.logs()) {
+            boolean vertical = context.level().isStateAtPosition(log, state -> !state.hasProperty(BlockStateProperties.AXIS) || state.getValue(BlockStateProperties.AXIS) == Direction.Axis.Y);
+            if (branchesOnly && vertical) {
+                continue;
+            }
             if (log.getY() < startY && context.level().isStateAtPosition(log, state -> !state.hasProperty(BlockStateProperties.AXIS) || state.getValue(BlockStateProperties.AXIS) == Direction.Axis.Y)) {
                 continue;
             }

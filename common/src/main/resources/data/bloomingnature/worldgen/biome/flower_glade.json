@@ -33,23 +33,17 @@
       "minecraft:lake_lava_underground"
     ],
     [
-      "minecraft:amethyst_geode"
+      "minecraft:amethyst_geode",
+      "bloomingnature:temperate/stone_boulder_placed",
+      "bloomingnature:temperate/stone_slabs_placed",
+      "bloomingnature:temperate/ore_travertine_placed"
     ],
     [
       "minecraft:monster_room",
       "minecraft:monster_room_deep"
     ],
-    [
-      "bloomingnature:trees/oak/oak_bush_checked",
-      "bloomingnature:flowers/flower_glade_flower_patch_placed",
-      "bloomingnature:grass/dense_wild_grass_patch_placed"
-    ],
-    [
-      "bloomingnature:temperate/stone_boulder_placed",
-      "bloomingnature:temperate/stone_slabs_placed",
-      "bloomingnature:temperate/ore_travertine_placed",
-      "bloomingnature:fallen_trees/stripped_oak_tree_fallen_placed"
-    ],
+    [],
+    [],
     [
       "minecraft:ore_dirt",
       "minecraft:ore_gravel",
@@ -91,7 +85,11 @@
       "minecraft:brown_mushroom_normal",
       "minecraft:red_mushroom_normal",
       "minecraft:patch_sugar_cane",
-      "minecraft:patch_pumpkin"
+      "minecraft:patch_pumpkin",
+      "bloomingnature:trees/oak/oak_bush_checked",
+      "bloomingnature:fallen_trees/stripped_oak_tree_fallen_placed",
+      "bloomingnature:flowers/flower_glade_flower_patch_placed",
+      "bloomingnature:grass/dense_wild_grass_patch_placed"
     ],
     [
       "minecraft:freeze_top_layer"

@@ -14,7 +14,12 @@
     },
     {
       "type": "minecraft:heightmap",
-      "heightmap": "WORLD_SURFACE"
+      "heightmap": "MOTION_BLOCKING_NO_LEAVES"
+    },
+    {
+      "type": "bloomingnature:slope",
+      "min_rise": 3,
+      "max_rise": 9
     },
     {
       "type": "minecraft:biome"

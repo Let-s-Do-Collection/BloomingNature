@@ -97,11 +97,19 @@ public class PlatformHelperImpl {
         return BloomingNatureNeoForgeConfig.enableBiomeColors;
     }
 
+    public static boolean enableWaterColors() {
+        return BloomingNatureNeoForgeConfig.enableWaterColors;
+    }
+
     public static boolean hasBiomeFog(String biome) {
         return BloomingNatureNeoForgeConfig.fogBiomes.getOrDefault(biome, false);
     }
 
     public static boolean isBiomeEnabled(String biome) {
         return BloomingNatureNeoForgeConfig.isBiomeEnabled(biome);
+    }
+
+    public static boolean hasCustomSurface(String biome) {
+        return BloomingNatureNeoForgeConfig.hasCustomSurface(biome);
     }
 }

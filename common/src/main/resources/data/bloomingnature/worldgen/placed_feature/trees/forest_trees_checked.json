@@ -2,11 +2,10 @@
   "feature": "bloomingnature:trees/forest_trees",
   "placement": [
     {
-      "type": "minecraft:count",
-      "count": {
-        "type": "minecraft:constant",
-        "value": 32
-      }
+      "type": "minecraft:noise_threshold_count",
+      "noise_level": 0.0,
+      "below_noise": 18,
+      "above_noise": 44
     },
     {
       "type": "minecraft:in_square"

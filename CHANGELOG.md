@@ -1,14 +1,36 @@
+[1.1.14]
+
+**Fixed**
+* Plants no longer generate inside rocks, on top of boulders or as floating tall grass with a missing lower half, and trees no longer lose the bottom of their trunk to grass. Rocks and ground patches are now placed before any plants grow, and trees before grass and flowers
+* The Stonecutter turned Travertin into Brown Mushroom Brick Slabs, now they are cut from Brown Mushroom Bricks
+* Chiseled Travertin, Slate and Marlstone showed up twice in the Stonecutter
+* Mossy Chiseled blocks were cut from Mossy Cobbled stone instead of the mossy stone
+* Chiseled Laterit could not be made at all
+* Chiseled blocks could be duplicated in the crafting table, they now need two Brick Slabs like vanilla Chiseled Stone Bricks
+* Stripped Ebony Wood had no recipe
+
+**Added**
+* Travertin, Slate, Marlstone and Laterit can be cut into Brick Slabs, Stairs and Walls directly
+* it_it translation (thanks to Serenautilus)
+
+*** 
+
 [1.1.13]
 
 **Fixed**
-* Resource packs that change the grass and foliage colormap had no effect in vanilla biomes like Forest and Dark Forest. Turn off the new Biome Colors option to use them
+* With a low render distance, the mist could get so thick that everything turned white, or black at night or even blue - just right in front of you. You can now always see at least 48 blocks through the mist
+* On NeoForge, the game no longer crashes at random during startup when Blooming Nature and other mods add their biomes at the same time
 
-**Removed**
-* Blooming Nature's own grass and foliage colormaps, the vanilla ones are used again
+**Changed**
+* Foundation is no longer bundled inside the mod
+* Blooming Nature no longer replaces the vanilla grass and foliage colormap
 
 **Added**
-* Config option to turn off Blooming Nature's grass and foliage colors in vanilla biomes, so the colors of your resource pack are used instead
-* Being inside Quicksand or a Marsh Block now limits your view, like Powder Snow
+* Biome Colors option: Blooming Nature gives some vanilla biomes like Forest and Dark Forest their own grass and foliage color. Turn it off to use the colors of your resource pack instead
+* Water Colors option: turn it off to keep the vanilla water color in biomes like Jungle and Taiga
+* Sinking into Quicksand or a Marsh Block now covers your screen with sand or mud just like Powder Snow
+
+*** 
 
 [1.1.12]
 

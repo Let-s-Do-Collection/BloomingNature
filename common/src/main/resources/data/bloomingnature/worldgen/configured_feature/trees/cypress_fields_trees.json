@@ -3,16 +3,12 @@
   "config": {
     "features": [
       {
-        "chance": 0.35,
+        "chance": 0.5,
         "feature": "bloomingnature:trees/oak/oak_bush_checked"
       },
       {
-        "chance": 0.385,
-        "feature": "bloomingnature:trees/cypress/cypress_tree_decorated_checked"
-      },
-      {
-        "chance": 0.1225,
-        "feature": "bloomingnature:trees/oak/oak_tree_mid_checked"
+        "chance": 0.3,
+        "feature": "bloomingnature:trees/cypress/cypress_tree_young_checked"
       }
     ],
     "default": "bloomingnature:trees/cypress/cypress_tree_checked"

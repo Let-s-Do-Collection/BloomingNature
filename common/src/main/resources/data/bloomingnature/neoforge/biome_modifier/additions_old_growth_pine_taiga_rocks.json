@@ -1,0 +1,8 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "minecraft:old_growth_pine_taiga",
+  "features": [
+    "bloomingnature:cold/cobblestone_pile_placed"
+  ],
+  "step": "local_modifications"
+}

@@ -3,6 +3,21 @@
   "values": [
     "bloomingnature:jungle_fern",
     "bloomingnature:tall_jungle_fern",
-    "bloomingnature:wild_vines"
+    "bloomingnature:wild_vines",
+    "bloomingnature:sungrass",
+    "bloomingnature:tall_sungrass",
+    "bloomingnature:silkgrass",
+    "bloomingnature:tall_silkgrass",
+    "bloomingnature:red_oat_grass",
+    "bloomingnature:tall_red_oat_grass",
+    "bloomingnature:bluff_grass",
+    "bloomingnature:tall_bluff_grass",
+    "bloomingnature:dry_grass",
+    "bloomingnature:mossgrass",
+    "bloomingnature:dry_bush",
+    "bloomingnature:dry_bush_tall",
+    "bloomingnature:fen_moss_carpet",
+    "bloomingnature:forest_moss_carpet",
+    "bloomingnature:pampas_grass"
   ]
 }

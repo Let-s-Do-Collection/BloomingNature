@@ -1,17 +1,17 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#",
+    "#"
+  ],
   "key": {
     "#": {
-      "item": "bloomingnature:travertin_slab"
+      "item": "bloomingnature:travertin_brick_slab"
     }
   },
-  "pattern": [
-    "## ",
-    "## "
-  ],
   "result": {
-    "count": 4,
-    "id": "bloomingnature:chiseled_travertin"
-  },
-  "show_notification": true
+    "id": "bloomingnature:chiseled_travertin",
+    "count": 1
+  }
 }

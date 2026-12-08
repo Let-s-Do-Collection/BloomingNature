@@ -15,6 +15,8 @@ import net.minecraft.network.chat.Component;
 import net.satisfy.bloomingnature.core.registry.FloraRegistry;
 import net.satisfy.bloomingnature.core.registry.TabRegistry;
 import net.satisfy.foundation.client.creative.CreativeSideTabs;
+import net.satisfy.foundation.client.creative.CreativeTabTooltips;
+import net.satisfy.foundation.rarity.FoundationRarity;
 import net.satisfy.bloomingnature.client.model.WanderingGardenerModel;
 import net.satisfy.foundation.ambient.FireflyAmbience;
 import net.satisfy.foundation.banner.CompletionistBannerRenderer;
@@ -37,6 +39,7 @@ public class BloomingNatureClient {
                 CreativeSideTabs.SideTab.of(Component.translatable("creativetab.bloomingnature.side.timber"), ObjectRegistry.LARCH.log.get(), TabRegistry::acceptTimber),
                 CreativeSideTabs.SideTab.of(Component.translatable("creativetab.bloomingnature.side.stonework"), TRAVERTIN_BRICKS.get(), TabRegistry::acceptStone),
                 CreativeSideTabs.SideTab.of(Component.translatable("creativetab.bloomingnature.side.meadow"), BLUEBELL.get(), TabRegistry::acceptMeadow));
+        CreativeTabTooltips.register(TabRegistry.BLOOMINGNATURE_TAB.getKey(), FoundationRarity.solid("bloomingnature:blossom", 0xE89AC0));
         RenderTypeRegistry.register(RenderType.cutout(), PEBBLES.get(), TWIGS.get(), CARDINAL.get(), MOUNTAIN_LAUREL.get(), JOE_PYE.get(), HYSSOP.get(), MOUNTAIN_SNOWBELL.get(), CARDINAL.get(), BIRD_OF_PARADISE.get(), WHITE_ORCHID.get(), POTTED_MOUNTAIN_LAUREL.get(), POTTED_JOE_PYE.get(), POTTED_HYSSOP.get(), POTTED_MOUNTAIN_SNOWBELL.get(), POTTED_WHITE_ORCHID.get(), POTTED_BIRD_OF_PARADISE.get(), BEGONIE.get(), GENISTEAE.get(), GOATSBEARD.get(), BLUEBELL.get(), DAPHNE.get(), BOTTLEBRUSHES.get(), FOXGLOVE_WHITE.get(), FOXGLOVE_PINK.get(), FREESIA_YELLOW.get(), FREESIA_PINK.get(), LUPINE_BLUE.get(), LUPINE_PURPLE.get(), POTTED_BEGONIE.get(), POTTED_GENISTEAE.get(), POTTED_GOATSBEARD.get(), POTTED_BLUEBELL.get(), POTTED_DAPHNE.get(), POTTED_BOTTLEBRUSHES.get(), POTTED_FOXGLOVE_WHITE.get(), POTTED_FOXGLOVE_PINK.get(), POTTED_FREESIA_YELLOW.get(), POTTED_FREESIA_PINK.get(), POTTED_LUPINE_BLUE.get(), POTTED_LUPINE_PURPLE.get(), TALL_MOUNTAIN_LAUREL.get(), TALL_LUPINE_BLUE.get(), TALL_LUPINE_PURPLE.get(), DRY_BUSH.get(), DRY_BUSH_TALL.get(), DRY_GRASS.get(), GOLDEN_ROD.get(), WILD_SUNFLOWER.get(), CATTAIL.get(), REED.get(), POTTED_GOLDEN_ROD.get(), POTTED_DRY_BUSH.get(), ObjectRegistry.FIR.leaves.get(), FLOATING_LEAVES.get(), SUNGRASS.get(), TALL_SUNGRASS.get(), FORSYTHIA.get(), POTTED_FORSYTHIA.get(), MOSSGRASS.get(), GLADIOLUS.get(), POTTED_GLADIOLUS.get(), AMARYLLIS.get(), POTTED_AMARYLLIS.get(), ANEMONE.get(), POTTED_ANEMONE.get(), RED_OAT_GRASS.get(), TALL_RED_OAT_GRASS.get(), SILKGRASS.get(), TALL_SILKGRASS.get(), PAMPAS_GRASS.get(), SMALL_CACTUS.get(), PRICKLY_PEAR_CACTUS.get(), BARREL_CACTUS.get(), POTTED_BARREL_CACTUS.get(), POTTED_PRICKLY_PEAR_CACTUS.get(), BLUFF_GRASS.get(), TALL_BLUFF_GRASS.get(), MUNSTEAD.get(), POTTED_MUNSTEAD.get(), DESERT_LILY.get(), POTTED_DESERT_LILY.get(), MYOSOTIS.get(), POTTED_MYOSOTIS.get(), SUNFLOWER.get(), POTTED_BLOOMING_OAK_SAPLING.get(), BLOOMING_OAK_SAPLING.get());
 
         for (WoodSet set : WoodSet.all()) {
@@ -68,6 +71,7 @@ public class BloomingNatureClient {
         FallingLeaves.init();
         MistFog.init();
         SinkFog.init();
+        SinkOverlay.init();
 
         registerBlockEntityRenderer();
     }

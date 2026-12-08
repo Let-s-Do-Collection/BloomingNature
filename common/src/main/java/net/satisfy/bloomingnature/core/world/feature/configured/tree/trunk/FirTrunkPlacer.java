@@ -28,15 +28,18 @@ public class FirTrunkPlacer extends TrunkPlacer {
     public static final MapCodec<FirTrunkPlacer> CODEC = RecordCodecBuilder.mapCodec(i -> trunkPlacerParts(i)
             .and(Codec.intRange(0, 8).fieldOf("bare_height").forGetter(p -> p.bareHeight))
             .and(Codec.intRange(2, 6).fieldOf("max_radius").forGetter(p -> p.maxRadius))
+            .and(Codec.BOOL.fieldOf("thick").orElse(false).forGetter(p -> p.thick))
             .apply(i, FirTrunkPlacer::new));
 
     private final int bareHeight;
     private final int maxRadius;
+    private final boolean thick;
 
-    public FirTrunkPlacer(int baseHeight, int heightRandA, int heightRandB, int bareHeight, int maxRadius) {
+    public FirTrunkPlacer(int baseHeight, int heightRandA, int heightRandB, int bareHeight, int maxRadius, boolean thick) {
         super(baseHeight, heightRandA, heightRandB);
         this.bareHeight = bareHeight;
         this.maxRadius = maxRadius;
+        this.thick = thick;
     }
 
     @Override
@@ -46,14 +49,19 @@ public class FirTrunkPlacer extends TrunkPlacer {
 
     @Override
     public @NotNull List<FoliagePlacer.FoliageAttachment> placeTrunk(LevelSimulatedReader level, BiConsumer<BlockPos, BlockState> blockSetter, RandomSource random, int freeTreeHeight, BlockPos pos, TreeConfiguration config) {
-        setDirtAt(level, blockSetter, random, pos.below(), config);
-        for (int y = 0; y < freeTreeHeight; y++) {
-            placeLog(level, blockSetter, random, pos.above(y), config);
+        int width = thick ? 2 : 1;
+        for (int dx = 0; dx < width; dx++) {
+            for (int dz = 0; dz < width; dz++) {
+                setDirtAt(level, blockSetter, random, pos.offset(dx, -1, dz), config);
+                for (int y = 0; y < freeTreeHeight; y++) {
+                    placeLog(level, blockSetter, random, pos.offset(dx, y, dz), config);
+                }
+            }
         }
         List<FoliagePlacer.FoliageAttachment> attachments = new ArrayList<>();
-        attachments.add(new FoliagePlacer.FoliageAttachment(pos.above(freeTreeHeight), 0, false));
+        attachments.add(new FoliagePlacer.FoliageAttachment(pos.above(freeTreeHeight), 0, thick));
         TreeShape shape = TreeShape.current();
-        if (shape.secondTop() != null && freeTreeHeight > 8 && maxRadius > 2) {
+        if (!thick && shape.secondTop() != null && freeTreeHeight > 8 && maxRadius > 2) {
             BlockPos fork = pos.above(freeTreeHeight - 3).relative(shape.secondTop());
             placeLog(level, blockSetter, random, fork, config, state -> state.trySetValue(RotatedPillarBlock.AXIS, shape.secondTop().getAxis()));
             placeLog(level, blockSetter, random, fork.above(), config);
@@ -73,7 +81,7 @@ public class FirTrunkPlacer extends TrunkPlacer {
                 continue;
             }
             for (Direction direction : Direction.Plane.HORIZONTAL) {
-                BlockPos.MutableBlockPos cursor = pos.above(y).mutable();
+                BlockPos.MutableBlockPos cursor = origin(pos.above(y), direction, random).mutable();
                 int branchLength = shape.sideLength(direction, Math.max(1, length - (random.nextInt(3) == 0 ? 1 : 0)), 1, length);
                 for (int step = 0; step < branchLength; step++) {
                     cursor.move(direction);
@@ -83,6 +91,16 @@ public class FirTrunkPlacer extends TrunkPlacer {
             }
         }
         return attachments;
+    }
+
+    private BlockPos origin(BlockPos base, Direction direction, RandomSource random) {
+        if (!thick) {
+            return base;
+        }
+        int side = random.nextInt(2);
+        int x = direction.getAxis() == Direction.Axis.X ? (direction.getStepX() > 0 ? 1 : 0) : side;
+        int z = direction.getAxis() == Direction.Axis.Z ? (direction.getStepZ() > 0 ? 1 : 0) : side;
+        return base.offset(x, 0, z);
     }
 
     public static int tierCount(int trunkHeight, int bareHeight) {

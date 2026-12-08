@@ -8,7 +8,9 @@ import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.levelgen.Heightmap;
 
 public final class CliffFace {
-    private static final int MIN_DROP = 3;
+    private static final int MIN_DROP = 4;
+    private static final int ROCK_RISE = 8;
+    private static final int ROCK_DEPTH = 5;
 
     public record Palette(BlockState primary, BlockState secondary, BlockState accent) {
         public static Palette of(BlockState primary, BlockState secondary, BlockState accent) {
@@ -27,14 +29,25 @@ public final class CliffFace {
         int lowest = Math.min(
                 Math.min(height(chunk, localX - 1, localZ, topY), height(chunk, localX + 1, localZ, topY)),
                 Math.min(height(chunk, localX, localZ - 1, topY), height(chunk, localX, localZ + 1, topY)));
-        if (topY - lowest < MIN_DROP) return;
+        boolean rocky = SurfaceSlope.rise(chunk, localX, localZ) >= ROCK_RISE;
+        if (rocky) {
+            for (int y = topY; y > topY - ROCK_DEPTH && y > chunk.getMinBuildHeight(); y--) {
+                BlockState state = column.getBlock(y);
+                if (!isTerrain(state)) continue;
+                column.setBlock(y, pick(palette, SurfaceNoise.smooth(x + 7, z - 13, 0.07f)));
+            }
+        }
+        if (!rocky && topY - lowest < MIN_DROP) return;
 
         for (int y = topY - 1; y > lowest; y--) {
             BlockState state = column.getBlock(y);
             if (!isTerrain(state)) continue;
-            int r = SurfaceNoise.patchIndex(x, y >> 1, z);
-            column.setBlock(y, r < 70 ? palette.primary() : r < 90 ? palette.secondary() : palette.accent());
+            column.setBlock(y, pick(palette, SurfaceNoise.smooth(x + 7, z - 13, 0.07f)));
         }
+    }
+
+    private static BlockState pick(Palette palette, float noise) {
+        return noise < 0.6F ? palette.primary() : noise < 0.85F ? palette.secondary() : palette.accent();
     }
 
     private static int height(ChunkAccess chunk, int localX, int localZ, int fallback) {

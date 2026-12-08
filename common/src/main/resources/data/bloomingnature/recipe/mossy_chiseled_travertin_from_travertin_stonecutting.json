@@ -1,7 +1,7 @@
 {
   "type": "minecraft:stonecutting",
   "ingredient": {
-    "item": "bloomingnature:mossy_cobbled_travertin"
+    "item": "bloomingnature:mossy_travertin"
   },
   "result": {
     "id": "bloomingnature:mossy_chiseled_travertin",

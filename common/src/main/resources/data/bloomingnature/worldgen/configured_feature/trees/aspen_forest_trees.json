@@ -15,10 +15,6 @@
         "feature": "bloomingnature:trees/aspen/aspen_tree_tall_checked"
       },
       {
-        "chance": 0.1,
-        "feature": "bloomingnature:trees/birch/birch_tree_pine_checked"
-      },
-      {
         "chance": 0.08,
         "feature": "bloomingnature:trees/birch/birch_tree_tall_decorated_checked"
       },
