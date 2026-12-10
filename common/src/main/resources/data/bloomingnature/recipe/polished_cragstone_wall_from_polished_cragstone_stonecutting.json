@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "bloomingnature:polished_cragstone"
+  },
+  "result": {
+    "id": "bloomingnature:polished_cragstone_wall",
+    "count": 1
+  }
+}

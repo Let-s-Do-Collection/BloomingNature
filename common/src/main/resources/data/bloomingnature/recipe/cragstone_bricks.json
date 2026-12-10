@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "bloomingnature:polished_cragstone"
+    }
+  },
+  "result": {
+    "id": "bloomingnature:cragstone_bricks",
+    "count": 4
+  }
+}

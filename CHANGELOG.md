@@ -1,3 +1,34 @@
+[1.1.15]
+
+**Im so sorry!**
+
+Cragstone was never meant to be included in a release. I was still working on it and released the wrong branch with 1.1.13. With 1.1.14 it was gone again, and with it every Cragstone block in your worlds. Mountains became hollow, bases were ruined, and some of you have put hours on hours into these worlds. That is completely my fault and Im so sorry for this, really!
+
+Cragstone is back and it will stay, so this cant happen to your worlds again. And there is a command to repair your terrain:
+
+**How to repair your world**
+1. Make a backup of your world!
+2. Go to the broken area and run `/bloomingnature repair_cragstone 8`. You need cheats or operator permissions. This only checks the loaded chunks around you and doesnt change anything yet
+3. Run `/bloomingnature repair_cragstone confirm` to fill the missing Cragstone back in
+4. Repeat this for every broken area
+
+**Please note**
+* Dont place new torches in the broken caves before repairing, lit spots are left empty so your rooms dont get filled
+* Rooms and tunnels without any light will be filled with Cragstone
+* Things you have built out of Cragstone and Cragstone items that are already gone cant be restored
+
+**Fixed**
+* All Cragstone blocks are back
+
+**Added**
+* `/bloomingnature repair_cragstone` command to restore missing Cragstone
+
+**Changed**
+* Cragstone no longer generates in new chunks
+* Cragstone Ores are removed, existing ones turn into Cragstone
+
+*** 
+
 [1.1.14]
 
 **Fixed**

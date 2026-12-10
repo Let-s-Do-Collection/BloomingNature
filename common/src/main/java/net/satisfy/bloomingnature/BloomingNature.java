@@ -11,6 +11,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import net.satisfy.bloomingnature.core.registry.WoodSet;
 import net.satisfy.bloomingnature.core.spawn.GardenerSpawner;
+import net.satisfy.bloomingnature.core.world.CragstoneRepair;
 import net.satisfy.bloomingnature.core.registry.*;
 import net.satisfy.foundation.rarity.FoundationRarities;
 import net.satisfy.foundation.rarity.FoundationRarity;
@@ -58,6 +59,7 @@ public class BloomingNature {
 
     public static void commonInit() {
         WorldgenRegistry.init();
+        CragstoneRepair.init();
         FlammableBlockRegistry.init();
         GardenerSpawner.init();
         for (WoodSet set : WoodSet.all()) {

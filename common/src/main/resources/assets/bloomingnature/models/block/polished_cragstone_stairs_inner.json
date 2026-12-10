@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "bloomingnature:block/polished_cragstone",
+    "side": "bloomingnature:block/polished_cragstone",
+    "top": "bloomingnature:block/polished_cragstone"
+  }
+}

@@ -25,6 +25,11 @@
     "bloomingnature:marlstone_brick_wall",
     "bloomingnature:mossy_marlstone_brick_wall",
     "bloomingnature:mossy_cobbled_marlstone_wall",
-    "bloomingnature:mossy_marlstone_wall"
+    "bloomingnature:mossy_marlstone_wall",
+    "bloomingnature:cragstone_wall",
+    "bloomingnature:cobbled_cragstone_wall",
+    "bloomingnature:mossy_cobbled_cragstone_wall",
+    "bloomingnature:polished_cragstone_wall",
+    "bloomingnature:cragstone_brick_wall"
   ]
 }

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "mossy_cobbled_cragstone",
+  "ingredients": [
+    {
+      "item": "bloomingnature:cobbled_cragstone"
+    },
+    {
+      "item": "minecraft:moss_block"
+    }
+  ],
+  "result": {
+    "id": "bloomingnature:mossy_cobbled_cragstone",
+    "count": 1
+  }
+}

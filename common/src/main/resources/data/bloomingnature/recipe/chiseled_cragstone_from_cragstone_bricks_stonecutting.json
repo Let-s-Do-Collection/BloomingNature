@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "bloomingnature:cragstone_bricks"
+  },
+  "result": {
+    "id": "bloomingnature:chiseled_cragstone",
+    "count": 1
+  }
+}

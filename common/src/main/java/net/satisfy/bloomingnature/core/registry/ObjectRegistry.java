@@ -139,6 +139,28 @@ public class ObjectRegistry {
     public static final RegistrySupplier<Block> MOSSY_SLATE_STAIRS = registerWithItem("mossy_slate_stairs", () -> new StairBlock(MOSSY_SLATE.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(MOSSY_SLATE.get())));
     public static final RegistrySupplier<Block> MOSSY_SLATE_SLAB = registerWithItem("mossy_slate_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(MOSSY_SLATE.get())));
     public static final RegistrySupplier<Block> MOSSY_SLATE_WALL = registerWithItem("mossy_slate_wall", () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(MOSSY_SLATE.get())));
+    public static final RegistrySupplier<Block> CRAGSTONE = registerWithItem("cragstone", () -> new Block(cragstone(Blocks.STONE)));
+    public static final RegistrySupplier<Block> CRAGSTONE_STAIRS = registerWithItem("cragstone_stairs", () -> new StairBlock(CRAGSTONE.get().defaultBlockState(), cragstone(Blocks.STONE)));
+    public static final RegistrySupplier<Block> CRAGSTONE_SLAB = registerWithItem("cragstone_slab", () -> new SlabBlock(cragstone(Blocks.STONE)));
+    public static final RegistrySupplier<Block> CRAGSTONE_WALL = registerWithItem("cragstone_wall", () -> new WallBlock(cragstone(Blocks.STONE).forceSolidOn()));
+    public static final RegistrySupplier<Block> COBBLED_CRAGSTONE = registerWithItem("cobbled_cragstone", () -> new Block(cragstone(Blocks.COBBLESTONE)));
+    public static final RegistrySupplier<Block> COBBLED_CRAGSTONE_STAIRS = registerWithItem("cobbled_cragstone_stairs", () -> new StairBlock(COBBLED_CRAGSTONE.get().defaultBlockState(), cragstone(Blocks.COBBLESTONE)));
+    public static final RegistrySupplier<Block> COBBLED_CRAGSTONE_SLAB = registerWithItem("cobbled_cragstone_slab", () -> new SlabBlock(cragstone(Blocks.COBBLESTONE)));
+    public static final RegistrySupplier<Block> COBBLED_CRAGSTONE_WALL = registerWithItem("cobbled_cragstone_wall", () -> new WallBlock(cragstone(Blocks.COBBLESTONE).forceSolidOn()));
+    public static final RegistrySupplier<Block> MOSSY_COBBLED_CRAGSTONE = registerWithItem("mossy_cobbled_cragstone", () -> new Block(cragstone(Blocks.MOSSY_COBBLESTONE)));
+    public static final RegistrySupplier<Block> MOSSY_COBBLED_CRAGSTONE_STAIRS = registerWithItem("mossy_cobbled_cragstone_stairs", () -> new StairBlock(MOSSY_COBBLED_CRAGSTONE.get().defaultBlockState(), cragstone(Blocks.MOSSY_COBBLESTONE)));
+    public static final RegistrySupplier<Block> MOSSY_COBBLED_CRAGSTONE_SLAB = registerWithItem("mossy_cobbled_cragstone_slab", () -> new SlabBlock(cragstone(Blocks.MOSSY_COBBLESTONE)));
+    public static final RegistrySupplier<Block> MOSSY_COBBLED_CRAGSTONE_WALL = registerWithItem("mossy_cobbled_cragstone_wall", () -> new WallBlock(cragstone(Blocks.MOSSY_COBBLESTONE).forceSolidOn()));
+    public static final RegistrySupplier<Block> POLISHED_CRAGSTONE = registerWithItem("polished_cragstone", () -> new Block(cragstone(Blocks.POLISHED_ANDESITE)));
+    public static final RegistrySupplier<Block> POLISHED_CRAGSTONE_STAIRS = registerWithItem("polished_cragstone_stairs", () -> new StairBlock(POLISHED_CRAGSTONE.get().defaultBlockState(), cragstone(Blocks.POLISHED_ANDESITE)));
+    public static final RegistrySupplier<Block> POLISHED_CRAGSTONE_SLAB = registerWithItem("polished_cragstone_slab", () -> new SlabBlock(cragstone(Blocks.POLISHED_ANDESITE)));
+    public static final RegistrySupplier<Block> POLISHED_CRAGSTONE_WALL = registerWithItem("polished_cragstone_wall", () -> new WallBlock(cragstone(Blocks.POLISHED_ANDESITE).forceSolidOn()));
+    public static final RegistrySupplier<Block> CRAGSTONE_BRICKS = registerWithItem("cragstone_bricks", () -> new Block(cragstone(Blocks.STONE_BRICKS)));
+    public static final RegistrySupplier<Block> CRAGSTONE_BRICK_STAIRS = registerWithItem("cragstone_brick_stairs", () -> new StairBlock(CRAGSTONE_BRICKS.get().defaultBlockState(), cragstone(Blocks.STONE_BRICKS)));
+    public static final RegistrySupplier<Block> CRAGSTONE_BRICK_SLAB = registerWithItem("cragstone_brick_slab", () -> new SlabBlock(cragstone(Blocks.STONE_BRICKS)));
+    public static final RegistrySupplier<Block> CRAGSTONE_BRICK_WALL = registerWithItem("cragstone_brick_wall", () -> new WallBlock(cragstone(Blocks.STONE_BRICKS).forceSolidOn()));
+    public static final RegistrySupplier<Block> CRACKED_CRAGSTONE_BRICKS = registerWithItem("cracked_cragstone_bricks", () -> new Block(cragstone(Blocks.CRACKED_STONE_BRICKS)));
+    public static final RegistrySupplier<Block> CHISELED_CRAGSTONE = registerWithItem("chiseled_cragstone", () -> new Block(cragstone(Blocks.CHISELED_STONE_BRICKS)));
     public static final RegistrySupplier<Block> MOSSY_TRAVERTIN = registerWithItem("mossy_travertin", () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.STONE)));
     public static final RegistrySupplier<Block> MOSSY_TRAVERTIN_STAIRS = registerWithItem("mossy_travertin_stairs", () -> new StairBlock(MOSSY_TRAVERTIN.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(MOSSY_TRAVERTIN.get())));
     public static final RegistrySupplier<Block> MOSSY_TRAVERTIN_SLAB = registerWithItem("mossy_travertin_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(MOSSY_TRAVERTIN.get())));
@@ -286,6 +308,10 @@ public class ObjectRegistry {
     public static void init() {
         ITEMS.register();
         BLOCKS.register();
+    }
+
+    private static BlockBehaviour.Properties cragstone(Block copy) {
+        return BlockBehaviour.Properties.ofFullCopy(copy).mapColor(MapColor.DEEPSLATE);
     }
 
     private static BlockBehaviour.Properties getLogBlockSettings() {

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "bloomingnature:cobbled_cragstone"
+  },
+  "result": {
+    "id": "bloomingnature:cobbled_cragstone_slab",
+    "count": 2
+  }
+}

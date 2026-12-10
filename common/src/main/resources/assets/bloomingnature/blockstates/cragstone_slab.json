@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "bloomingnature:block/cragstone_slab"
+    },
+    "type=double": {
+      "model": "bloomingnature:block/cragstone"
+    },
+    "type=top": {
+      "model": "bloomingnature:block/cragstone_slab_top"
+    }
+  }
+}

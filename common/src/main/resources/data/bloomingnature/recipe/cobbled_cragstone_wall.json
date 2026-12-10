@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "bloomingnature:cobbled_cragstone"
+    }
+  },
+  "result": {
+    "id": "bloomingnature:cobbled_cragstone_wall",
+    "count": 6
+  }
+}

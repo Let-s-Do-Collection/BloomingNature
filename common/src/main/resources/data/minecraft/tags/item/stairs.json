@@ -36,6 +36,11 @@
     "bloomingnature:swamp_cypress_stairs",
     "bloomingnature:swamp_oak_stairs",
     "bloomingnature:travertin_brick_stairs",
-    "bloomingnature:travertin_stairs"
+    "bloomingnature:travertin_stairs",
+    "bloomingnature:cragstone_stairs",
+    "bloomingnature:cobbled_cragstone_stairs",
+    "bloomingnature:mossy_cobbled_cragstone_stairs",
+    "bloomingnature:polished_cragstone_stairs",
+    "bloomingnature:cragstone_brick_stairs"
   ]
 }

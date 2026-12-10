@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "bloomingnature:mossy_cobbled_cragstone"
+    }
+  },
+  "result": {
+    "id": "bloomingnature:mossy_cobbled_cragstone_stairs",
+    "count": 4
+  }
+}

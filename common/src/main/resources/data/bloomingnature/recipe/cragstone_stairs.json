@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "bloomingnature:cragstone"
+    }
+  },
+  "result": {
+    "id": "bloomingnature:cragstone_stairs",
+    "count": 4
+  }
+}

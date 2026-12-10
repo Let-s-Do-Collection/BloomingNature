@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#",
+    "#"
+  ],
+  "key": {
+    "#": {
+      "item": "bloomingnature:cragstone_brick_slab"
+    }
+  },
+  "result": {
+    "id": "bloomingnature:chiseled_cragstone",
+    "count": 1
+  }
+}

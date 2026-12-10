@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "bloomingnature:block/cragstone_bricks",
+    "side": "bloomingnature:block/cragstone_bricks",
+    "top": "bloomingnature:block/cragstone_bricks"
+  }
+}

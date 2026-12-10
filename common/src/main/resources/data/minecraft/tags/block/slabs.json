@@ -36,6 +36,11 @@
     "bloomingnature:swamp_cypress_slab",
     "bloomingnature:swamp_oak_slab",
     "bloomingnature:travertin_brick_slab",
-    "bloomingnature:travertin_slab"
+    "bloomingnature:travertin_slab",
+    "bloomingnature:cragstone_slab",
+    "bloomingnature:cobbled_cragstone_slab",
+    "bloomingnature:mossy_cobbled_cragstone_slab",
+    "bloomingnature:polished_cragstone_slab",
+    "bloomingnature:cragstone_brick_slab"
   ]
 }
